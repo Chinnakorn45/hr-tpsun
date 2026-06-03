@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ภาพรวม — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">ภาพรวมของฉัน</div>
+            <div class="page-sub" id="dash-period"></div>
+          </div>
+        </div>
+        <div class="hr-stats-grid">
+          <!-- วันทำงาน -->
+          <div class="hr-sc hr-sc-green anim-fade d-1">
+            <div class="hr-sc-icon">✅</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">วันทำงาน</div>
+              <div class="hr-sc-val">
+                <span id="ds-work">—</span>
+                <span class="hr-sc-unit">วัน</span>
+              </div>
+            </div>
+          </div>
+          <!-- ลา/หยุด -->
+          <div class="hr-sc hr-sc-orange anim-fade d-2">
+            <div class="hr-sc-icon">🤒</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">ลา/หยุด</div>
+              <div class="hr-sc-val">
+                <span id="ds-off">—</span>
+                <span class="hr-sc-unit">วัน</span>
+              </div>
+            </div>
+          </div>
+          <!-- ลาป่วยเหลือ -->
+          <div class="hr-sc hr-sc-blue anim-fade d-3">
+            <div class="hr-sc-icon">📋</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">ลาป่วยเหลือ</div>
+              <div class="hr-sc-val">
+                <span id="ds-sick">—</span>
+                <span class="hr-sc-unit">วัน</span>
+              </div>
+            </div>
+          </div>
+          <!-- เงินเดือน -->
+          <div class="hr-sc hr-sc-purple anim-fade d-4">
+            <div class="hr-sc-icon">฿</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">เงินเดือน</div>
+              <div class="hr-sc-val" style="font-size:20px;">
+                <span id="ds-sal">—</span>
+                <span class="hr-sc-unit">฿</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card anim-fade d-5">
+          <div class="card-title">สิทธิ์การลาคงเหลือ</div>
+          <div class="lbar">
+            <div class="lbar-name">ลาป่วย</div>
+            <div class="lbar-track">
+              <div class="lbar-fill lb-sick" id="bar-sick"></div>
+            </div>
+            <div class="lbar-num" id="num-sick"></div>
+          </div>
+          <div class="lbar">
+            <div class="lbar-name">ลากิจ</div>
+            <div class="lbar-track">
+              <div class="lbar-fill lb-personal" id="bar-personal"></div>
+            </div>
+            <div class="lbar-num" id="num-personal"></div>
+          </div>
+          <div class="lbar">
+            <div class="lbar-name">ลาพักร้อน</div>
+            <div class="lbar-track">
+              <div class="lbar-fill lb-vac" id="bar-vac"></div>
+            </div>
+            <div class="lbar-num" id="num-vac"></div>
+          </div>
+        </div>
+        <div class="card anim-fade d-5" style="animation-delay: 0.6s;">
+          <div class="card-title">คำขอล่าสุด</div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่ยื่น</th>
+                  <th>ประเภท</th>
+                  <th>ตั้งแต่</th>
+                  <th>วัน</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="recent-leaves"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/emp-dashboard.js"></script>
+</body>
+
+</html>

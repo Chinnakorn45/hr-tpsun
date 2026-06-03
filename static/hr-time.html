@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ลงเวลา/แก้ไข — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div class="page-title">ลงเวลา / แก้ไขเวลา</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;justify-content:space-between;width:100%;">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;flex:1;">
+              <div class="fg" style="margin:0;min-width:180px;"><select id="hr-time-emp" onchange="loadHRTime()">
+                  <option value="">— เลือกพนักงาน —</option>
+                </select></div>
+              <div class="mnav" style="margin:0;"><button class="btn btn-sm" onclick="hrTimeM(-1)">◀</button><span
+                  class="mnav-label" id="hr-time-ml"></span><button class="btn btn-sm" onclick="hrTimeM(1)">▶</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-outline" style="border-color:#ef4444; color:#ef4444; display: none;" id="btn-clear-att" onclick="clearMonthAttendance()">ล้างข้อมูล</button>
+              <button class="btn btn-sm" onclick="recalcMonthOT()">คำนวณ OT ใหม่</button>
+              <button class="btn btn-primary btn-sm" onclick="openImportExcelModal()" style="display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> นำเข้าไฟล์ Excel</button>
+            </div>
+          </div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>วัน</th><th>สถานะ</th><th>เข้างาน</th><th>ออกงาน</th><th>ชม.</th><th>แก้ไข</th></tr>
+              </thead>
+              <tbody id="hr-time-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Time -->
+  <div class="modal-bg" id="editTimeModal">
+    <div class="modal">
+      <div class="modal-title">แก้ไขเวลา — วันที่ <span id="et-day"></span></div>
+      <div class="fg"><label>สถานะ</label><select id="et-status" onchange="onStatusChange()">
+          <option>มา</option>
+          <option>หยุด</option>
+          <option>ลาป่วย</option>
+          <option>ลากิจ</option>
+          <option>ลาพักร้อน</option>
+          <option>ลาคลอด</option>
+          <option>ลาบวช</option>
+          <option>ลาแต่งงาน</option>
+          <option>ลาบวชชี</option>
+          <option>ลางานไม่รับเงิน</option>
+        </select></div>
+      <div class="form-row">
+        <div class="fg"><label>เวลาเข้า</label><input type="time" id="et-in" onchange="calcOT()"></div>
+        <div class="fg"><label>เวลาออก</label><input type="time" id="et-out" onchange="calcOT()"></div>
+      </div>
+      <div class="form-row" style="margin-top: 10px;">
+        <div class="fg" style="display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="et-is-holiday" onchange="calcOT()" style="width: 16px; height: 16px;">
+          <label for="et-is-holiday" style="margin: 0; color: #d97706; font-weight: 500;">ทำงานวันหยุด (คิดเป็น OT ทั้งหมด)</label>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd;">
+        <div class="fg"><label>ชั่วโมง OT</label><input type="number" id="et-ot" step="0.5" min="0"></div>
+        <div class="fg" style="display: flex; align-items: flex-end; padding-bottom: 8px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="et-approve-ot" style="width: 18px; height: 18px;">
+            <span style="font-weight: 600; color: var(--p);">อนุมัติ OT</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('editTimeModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveEditTime()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import Excel -->
+  <div class="modal-bg" id="importExcelModal">
+    <div class="modal" style="max-width: 950px; width: 90%;">
+      <div class="modal-title">นำเข้าข้อมูลเวลาทำงานจากไฟล์ Excel</div>
+      
+      <!-- Upload Section -->
+      <div id="excel-upload-zone" class="upload-dropzone" onclick="document.getElementById('excel-file-input').click()">
+        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--p);margin-bottom:12px;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div class="upload-text" style="font-weight: 500; font-size: 15px; color: #334155; margin-bottom: 4px;">ลากไฟล์ Excel (.xlsx, .xls) มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>
+        <div style="font-size: 12px; color: #64748b;">ขนาดไฟล์ไม่เกิน 10MB</div>
+        <input type="file" id="excel-file-input" accept=".xlsx, .xls" style="display: none;" onchange="handleExcelSelect(event)">
+      </div>
+
+      <!-- Preview Section (Initially hidden) -->
+      <div id="excel-preview-container" style="display: none; margin-top: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:12px;">
+          <h4 style="margin:0; font-size:16px; font-weight:600; color: #1e293b;">รายการข้อมูลที่ตรวจพบ (<span id="excel-row-count">0</span> รายการ)</h4>
+          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; user-select:none; color:#475569;">
+              <input type="checkbox" id="excel-filter-punches" onchange="filterExcelPreview()" checked style="width:15px; height:15px; cursor:pointer;">
+              <span>แสดงเฉพาะแถวที่มีสแกนเวลา</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="tw" style="max-height: 380px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 10; box-shadow: inset 0 -1px 0 #e2e8f0;">
+              <tr>
+                <th style="width: 40px; text-align: center; padding: 10px 8px;"><input type="checkbox" id="excel-select-all" onchange="toggleSelectAllExcel(this.checked)" checked style="width:15px; height:15px; cursor:pointer;"></th>
+                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">วันที่</th>
+                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">ข้อมูลพนักงานในไฟล์</th>
+                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">พนักงานในระบบ (DB)</th>
+                <th style="padding: 10px 8px; text-align: center; font-weight: 600; width: 75px;">เข้างาน</th>
+                <th style="padding: 10px 8px; text-align: center; font-weight: 600; width: 75px;">ออกงาน</th>
+                <th style="padding: 10px 8px; text-align: center; font-weight: 600; width: 70px;">ชม. ทำงาน</th>
+                <th style="padding: 10px 8px; text-align: center; font-weight: 600; width: 70px;">OT (ชม.)</th>
+                <th style="padding: 10px 8px; text-align: center; font-weight: 600; width: 80px;">อนุมัติ OT</th>
+              </tr>
+            </thead>
+            <tbody id="excel-preview-tbl">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Legend or Warning -->
+        <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color: #64748b; background: #f8fafc; padding: 10px 12px; border-radius: 6px; border: 1px solid #f1f5f9;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="display:inline-block; width:12px; height:12px; background:#fef08a; border-radius:3px; border:1px solid #fde047;"></span>
+            <span>ไม่พบพนักงานอัตโนมัติ (กรุณาเลือกในระบบ)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="display:inline-block; width:12px; height:12px; background:#fee2e2; border-radius:3px; border:1px solid #fca5a5;"></span>
+            <span>ไม่มีข้อมูลเวลา หรือรูปแบบไม่ถูกต้อง</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #f1f5f9;">
+        <button class="btn" onclick="closeImportExcelModal()">ยกเลิก</button>
+        <button class="btn btn-primary" id="excel-save-btn" disabled onclick="saveImportedExcel()" style="padding: 10px 20px;">บันทึกข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hr-time.js?v=5"></script>
+</body>
+</html>

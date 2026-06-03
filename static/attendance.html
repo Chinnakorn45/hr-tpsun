@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>เวลาทำงาน — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <style>
+    .cal-day {
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease-in-out;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 6px;
+    }
+    .cal-day:hover {
+      background: var(--gbg) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .cal-note-pin {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 11px;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+      animation: bouncePin 1s ease-out;
+    }
+    @keyframes bouncePin {
+      0% { transform: translateY(-5px); opacity: 0; }
+      50% { transform: translateY(2px); }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="attendance-page">
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div class="page-title">บันทึกเวลาทำงาน</div>
+        </div>
+        <div class="card">
+          <div class="mnav"><button class="btn btn-sm" onclick="attM(-1)">◀</button><span class="mnav-label" id="att-ml"></span><button class="btn btn-sm" onclick="attM(1)">▶</button></div>
+          <div style="display:flex;gap:14px;margin-bottom:10px;font-size:12px;color:var(--t2);">
+            <span><span style="display:inline-block;width:10px;height:10px;background:var(--gbg);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>มา</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:var(--abg);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>ลา</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:var(--bg);border:1px solid var(--b);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>หยุด</span>
+          </div>
+          <div class="cal-grid" id="att-cal"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">รายละเอียดเวลาเข้า-ออก</div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>วันที่</th><th>สถานะ</th><th>เข้างาน</th><th>ออกงาน</th><th>ชม.</th><th>OT (ชม.)</th></tr>
+              </thead>
+              <tbody id="att-detail"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Calendar Note -->
+  <div class="modal-bg" id="noteModal">
+    <div class="modal">
+      <div class="modal-title">📌 โน๊ตแจ้งเตือนความจำ — วันที่ <span id="note-day"></span></div>
+      <div class="fg">
+        <label for="note-text">ข้อความเตือนความจำ</label>
+        <textarea id="note-text" placeholder="พิมพ์ข้อความที่ต้องการบันทึก... ระบบจะแจ้งเตือนเมื่อถึงวันข้างต้น" style="height: 100px;"></textarea>
+      </div>
+      <div class="modal-foot" style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-reject" id="btn-delete-note" onclick="deleteNote()" style="display: none; border-color: #ef4444; color: #ef4444; background: #fef2f2;">ลบข้อความ</button>
+        <div style="display: flex; gap: 8px; margin-left: auto;">
+          <button class="btn" onclick="closeModal('noteModal')">ยกเลิก</button>
+          <button class="btn btn-primary" onclick="saveNote()">บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/emp-attendance.js?v=3"></script>
+</body>
+</html>

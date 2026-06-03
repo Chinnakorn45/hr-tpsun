@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ยื่นขอลา — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">✉️ ยื่นขอวันลา</div>
+            <div class="page-sub">กรอกข้อมูลด้านล่างเพื่อส่งคำขอลา</div>
+          </div>
+        </div>
+
+        <!-- Success / Error message -->
+        <div id="req-msg" class="rq-alert hidden">
+          <div class="rq-alert-icon">✅</div>
+          <div class="rq-alert-text"></div>
+        </div>
+
+        <div class="rq-layout">
+          <!-- Left: Form -->
+          <div class="rq-form-card">
+            <div class="rq-form-header">
+              <div class="rq-form-icon rq-fi-leave">📝</div>
+              <div>
+                <div class="rq-form-title">แบบฟอร์มขอลา</div>
+                <div class="rq-form-sub">กรุณากรอกรายละเอียดให้ครบถ้วน</div>
+              </div>
+            </div>
+
+            <div class="rq-form-body">
+              <div class="rq-fg">
+                <label class="rq-label">
+                  <span class="rq-label-icon">📋</span> ประเภทการลา
+                </label>
+                <div class="rq-select-wrap">
+                  <select id="req-type" class="rq-input">
+                    <option value="ลาป่วย">🤒 ลาป่วย</option>
+                    <option value="ลากิจ">📝 ลากิจ</option>
+                    <option value="ลาพักร้อน">🏖️ ลาพักร้อน</option>
+                    <option value="ลาคลอด">👶 ลาคลอด</option>
+                    <option value="ลาออก">👋 ลาออก</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="rq-row">
+                <div class="rq-fg">
+                  <label class="rq-label" id="lbl-start">
+                    <span class="rq-label-icon">📅</span> วันที่เริ่ม
+                  </label>
+                  <input type="date" id="req-start" class="rq-input">
+                </div>
+                <div class="rq-fg" id="wrap-end">
+                  <label class="rq-label">
+                    <span class="rq-label-icon">📅</span> วันที่สิ้นสุด
+                  </label>
+                  <input type="date" id="req-end" class="rq-input">
+                </div>
+              </div>
+
+              <div id="rq-days-info" class="rq-days-info hidden">
+                <span class="rq-days-badge"></span>
+              </div>
+
+              <div class="rq-fg">
+                <label class="rq-label" id="lbl-reason">
+                  <span class="rq-label-icon">💬</span> เหตุผล
+                </label>
+                <textarea id="req-reason" class="rq-input rq-textarea" placeholder="ระบุเหตุผลการลา..." rows="3"></textarea>
+              </div>
+
+              <div class="rq-fg hidden" id="wrap-supervisor">
+                <label class="rq-label">
+                  <span class="rq-label-icon">👔</span> ความคิดเห็นถึงผู้บังคับบัญชา
+                </label>
+                <textarea id="req-supervisor" class="rq-input rq-textarea" placeholder="ระบุข้อความถึงหัวหน้างาน..." rows="3"></textarea>
+              </div>
+
+              <div class="rq-fg">
+                <label class="rq-label">
+                  <span class="rq-label-icon">📎</span> แนบหลักฐาน <span class="rq-optional">(ไม่บังคับ)</span>
+                </label>
+                <div class="rq-file-zone" id="rq-file-zone" onclick="document.getElementById('req-file').click()">
+                  <input type="file" id="req-file" accept="image/*,.pdf" style="display:none" onchange="previewAttachment(this)">
+                  <div class="rq-file-placeholder" id="rq-file-placeholder">
+                    <span class="rq-file-icon">📷</span>
+                    <span>คลิกเพื่อเลือกรูปภาพหรือ PDF</span>
+                    <span class="rq-file-hint">รองรับ: JPG, PNG, WEBP, PDF</span>
+                  </div>
+                  <div class="rq-file-preview hidden" id="rq-file-preview">
+                    <img id="rq-preview-img" class="rq-preview-img" alt="">
+                    <div class="rq-preview-info">
+                      <span class="rq-preview-name" id="rq-preview-name"></span>
+                      <button type="button" class="rq-preview-clear" onclick="clearAttachment(event)">✕ ลบ</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="rq-submit" onclick="submitLeave()">
+                <span>📤</span> ส่งคำขอลา
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Leave balance summary -->
+          <div class="rq-side">
+            <div class="rq-balance-card">
+              <div class="rq-balance-header">สิทธิ์ลาคงเหลือ</div>
+              <div class="rq-balance-items" id="rq-balance-items">
+                <div class="rq-bal-loading">กำลังโหลด...</div>
+              </div>
+            </div>
+
+            <div class="rq-history-card">
+              <div class="rq-history-header">
+                <span>📜 ประวัติขอลาล่าสุด</span>
+              </div>
+              <div class="rq-history-body" id="rq-history">
+                <div class="rq-bal-loading">กำลังโหลด...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/emp-leave.js"></script>
+</body>
+</html>

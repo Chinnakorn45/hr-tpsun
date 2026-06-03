@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>อนุมัติการลา — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">✓ อนุมัติการลา</div>
+            <div class="page-sub">จัดการและอนุมัติคำขอลาของพนักงาน</div>
+          </div>
+        </div>
+
+        <!-- Stats summary -->
+        <div class="hr-stats-grid" id="hr-leave-stats"></div>
+
+        <!-- Filter Tabs -->
+        <div class="rq-tabs">
+          <button class="rq-tab active" onclick="filterLeave('pending',this)">
+            <span class="rq-tab-icon">⏳</span> รออนุมัติ
+            <span class="rq-tab-count" id="tab-pending-count"></span>
+          </button>
+          <button class="rq-tab" onclick="filterLeave('approved',this)">
+            <span class="rq-tab-icon">✅</span> อนุมัติแล้ว
+          </button>
+          <button class="rq-tab" onclick="filterLeave('rejected',this)">
+            <span class="rq-tab-icon">❌</span> ปฏิเสธ
+          </button>
+          <button class="rq-tab" onclick="filterLeave('',this)">
+            <span class="rq-tab-icon">📋</span> ทั้งหมด
+          </button>
+        </div>
+
+        <!-- Date Filter (shown on "ทั้งหมด" tab) -->
+        <div class="rq-date-filter" id="hr-leave-date-filter" style="display:none;">
+          <div class="rq-date-filter-inner">
+            <span class="rq-date-filter-icon">📅</span>
+            <label class="rq-date-filter-label">ดูวันที่:</label>
+            <input type="date" id="leave-filter-date" class="rq-date-input" title="เลือกวันที่">
+            <button class="rq-date-clear-btn" id="leave-filter-clear" title="ล้างตัวกรอง">✕ ล้าง</button>
+          </div>
+        </div>
+
+        <!-- Leave requests list -->
+        <div class="rq-list" id="hr-leave-list"></div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hr-leave.js"></script>
+</body>
+</html>

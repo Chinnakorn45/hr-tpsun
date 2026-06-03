@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>สลิปเงินเดือน — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── Payslip Premium Styles ─────────────────────────────── */
+    .payslip-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .payslip-controls .mnav {
+      margin: 0;
+    }
+
+    .payslip-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 32px;
+    }
+
+    .payslip {
+      width: 100%;
+      max-width: 780px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow:
+        0 1px 3px rgba(0,0,0,0.04),
+        0 8px 32px rgba(0,0,0,0.06);
+      overflow: hidden;
+      border: 1px solid #e8e8e4;
+    }
+
+    /* ── Header ── */
+    .ps-header {
+      background: linear-gradient(135deg, #0c4a3e 0%, #1D9E75 50%, #34c892 100%);
+      color: #fff;
+      padding: 28px 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ps-header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .ps-header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 30%;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .ps-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+    .ps-company {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .ps-company-en {
+      font-size: 11px;
+      font-weight: 300;
+      opacity: 0.7;
+      margin-top: 2px;
+      letter-spacing: 1px;
+    }
+    .ps-slip-badge {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      padding: 8px 18px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .ps-slip-badge-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .ps-slip-badge-sub {
+      font-size: 9px;
+      font-weight: 300;
+      opacity: 0.7;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .ps-header-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 32px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .ps-info-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .ps-info-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      opacity: 0.6;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .ps-info-val {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ── Summary Cards ── */
+    .ps-summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid #e8e8e4;
+    }
+    .ps-sum-card {
+      padding: 18px 24px;
+      text-align: center;
+      border-right: 1px solid #e8e8e4;
+    }
+    .ps-sum-card:last-child {
+      border-right: none;
+    }
+    .ps-sum-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9a9a96;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .ps-sum-label-en {
+      font-size: 9px;
+      color: #bbb;
+      margin-top: 1px;
+    }
+    .ps-sum-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a18;
+    }
+    .ps-sum-val.income { color: #1D9E75; }
+    .ps-sum-val.deduct { color: #d63031; }
+
+    /* ── Detail Section ── */
+    .ps-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .ps-detail-col {
+      padding: 0;
+    }
+    .ps-detail-col:first-child {
+      border-right: 1px solid #e8e8e4;
+    }
+    .ps-col-header {
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a5a56;
+      background: #fafaf8;
+      border-bottom: 1px solid #e8e8e4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ps-col-header-en {
+      font-size: 10px;
+      font-weight: 400;
+      color: #b0b0ac;
+    }
+    .ps-items {
+      padding: 6px 0;
+      min-height: 120px;
+    }
+    .ps-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px;
+      transition: background 0.15s;
+    }
+    .ps-item:hover {
+      background: #fafaf8;
+    }
+    .ps-item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a18;
+    }
+    .ps-item-sub {
+      font-size: 10px;
+      color: #b0b0ac;
+      margin-top: 1px;
+    }
+    .ps-item-amt {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #1a1a18;
+      white-space: nowrap;
+    }
+    .ps-item-amt.zero {
+      color: #ccc;
+    }
+
+    /* ── Net Pay Footer ── */
+    .ps-net-footer {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e8f9f0 100%);
+      border-top: 2px solid #1D9E75;
+      padding: 22px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ps-net-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0c4a3e;
+    }
+    .ps-net-label-en {
+      font-size: 11px;
+      font-weight: 400;
+      color: #5a9a7a;
+      margin-top: 1px;
+    }
+    .ps-net-amount {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0F6E56;
+      font-variant-numeric: tabular-nums;
+    }
+    .ps-net-currency {
+      font-size: 16px;
+      font-weight: 500;
+      color: #5a9a7a;
+      margin-left: 4px;
+    }
+
+    /* ── Disclaimer ── */
+    .ps-disclaimer {
+      padding: 16px 32px;
+      font-size: 10px;
+      color: #b0b0ac;
+      line-height: 1.7;
+      border-top: 1px solid #f0f0ec;
+      background: #fdfdfc;
+    }
+    .ps-disclaimer-icon {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* ── Print Styles ── */
+    @media print {
+      body { background: #fff; }
+      .sidebar, .topbar, .page-header, .payslip-controls { display: none !important; }
+      .app { display: block; }
+      .main { overflow: visible; }
+      .content { padding: 0; overflow: visible; }
+      .payslip-wrapper { padding: 0; }
+      .payslip {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        max-width: 100%;
+        border-radius: 0;
+      }
+      .ps-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ps-summary-strip, .ps-net-footer {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .ps-header { padding: 20px 18px 18px; }
+      .ps-header-top { flex-direction: column; gap: 12px; }
+      .ps-header-info { grid-template-columns: 1fr; gap: 10px; }
+      .ps-summary-strip { grid-template-columns: 1fr; }
+      .ps-sum-card { border-right: none; border-bottom: 1px solid #e8e8e4; }
+      .ps-sum-card:last-child { border-bottom: none; }
+      .ps-detail { grid-template-columns: 1fr; }
+      .ps-detail-col:first-child { border-right: none; border-bottom: 1px solid #e8e8e4; }
+      .ps-net-footer { flex-direction: column; text-align: center; gap: 8px; padding: 18px 20px; }
+      .ps-net-amount { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">สลิปเงินเดือน</div>
+            <div class="page-sub">ดูรายละเอียดรายรับ-รายจ่ายประจำเดือน</div>
+          </div>
+          <div class="payslip-controls">
+            <div class="mnav" style="margin:0;">
+              <button class="btn btn-sm" onclick="slipM(-1)">◀</button>
+              <span class="mnav-label" id="slip-month-label"></span>
+              <button class="btn btn-sm" onclick="slipM(1)">▶</button>
+            </div>
+            <div id="view-slip-container"></div>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ พิมพ์สลิป</button>
+          </div>
+        </div>
+
+        <div class="payslip-wrapper">
+          <div class="payslip">
+
+            <!-- Header -->
+            <div class="ps-header">
+              <div class="ps-header-top">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <img src="img/logo.png" alt="T.P. Sunsolar Logo"
+                       style="height:70px; width:auto; border-radius:8px; background:rgba(255,255,255,0.9); padding:6px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                  <div>
+                    <div class="ps-company">ห้างหุ้นส่วนจำกัด ที.พี.ซันโซล่าร์ โซลูชั่น</div>
+                    <div class="ps-company-en">T.P. SUNSOLAR SOLUTION LIMITED PARTNERSHIP</div>
+                  </div>
+                </div>
+                <div class="ps-slip-badge">
+                  <div class="ps-slip-badge-title">สลิปเงินเดือน</div>
+                  <div class="ps-slip-badge-sub">Pay Slip</div>
+                </div>
+              </div>
+              <div class="ps-header-info">
+                <div class="ps-info-item">
+                  <div class="ps-info-label">ชื่อ-นามสกุล / Employee</div>
+                  <div class="ps-info-val" id="slip-name">—</div>
+                </div>
+                <div class="ps-info-item">
+                  <div class="ps-info-label">รอบเงินเดือน / Payroll Period</div>
+                  <div class="ps-info-val" id="slip-period">—</div>
+                </div>
+                <div class="ps-info-item">
+                  <div class="ps-info-label">ตำแหน่ง / Position</div>
+                  <div class="ps-info-val" id="slip-pos">—</div>
+                </div>
+                <div class="ps-info-item">
+                  <div class="ps-info-label">วันที่ชำระ / Payment Date</div>
+                  <div class="ps-info-val" id="slip-paydate">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Strip -->
+            <div class="ps-summary-strip">
+              <div class="ps-sum-card">
+                <div class="ps-sum-label">รวมเงินได้<div class="ps-sum-label-en">Total Earnings</div></div>
+                <div class="ps-sum-val income" id="slip-tot-inc">—</div>
+              </div>
+              <div class="ps-sum-card">
+                <div class="ps-sum-label">รวมรายการหัก<div class="ps-sum-label-en">Total Deductions</div></div>
+                <div class="ps-sum-val deduct" id="slip-tot-ded">—</div>
+              </div>
+              <div class="ps-sum-card">
+                <div class="ps-sum-label">เงินได้สุทธิ<div class="ps-sum-label-en">Net Pay</div></div>
+                <div class="ps-sum-val" id="slip-net-preview">—</div>
+              </div>
+            </div>
+
+            <!-- Detail: Earnings & Deductions -->
+            <div class="ps-detail">
+              <div class="ps-detail-col">
+                <div class="ps-col-header">
+                  <span>💰 เงินได้</span>
+                  <span class="ps-col-header-en">Earnings</span>
+                </div>
+                <div class="ps-items" id="slip-inc-list"></div>
+              </div>
+              <div class="ps-detail-col">
+                <div class="ps-col-header">
+                  <span>📋 รายการหัก</span>
+                  <span class="ps-col-header-en">Deductions</span>
+                </div>
+                <div class="ps-items" id="slip-ded-list"></div>
+              </div>
+            </div>
+
+            <!-- Net Pay Footer -->
+            <div class="ps-net-footer">
+              <div>
+                <div class="ps-net-label">เงินได้สุทธิ</div>
+                <div class="ps-net-label-en">Net Pay Amount</div>
+              </div>
+              <div>
+                <span class="ps-net-amount" id="slip-net">—</span>
+                <span class="ps-net-currency">฿</span>
+              </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="ps-disclaimer">
+              <span class="ps-disclaimer-icon">🔒</span>
+              ข้อมูลเงินเดือนและค่าจ้างเป็นข้อมูลส่วนบุคคล ห้ามเปิดเผยโดยเด็ดขาด
+              เอกสารนี้จะสมบูรณ์เมื่อมีลายเซ็นผู้มีอำนาจลงนามและตราประทับเท่านั้น<br>
+              <em>Salary and wages are confidential information. Disclosure is strictly prohibited.
+              This document is only valid with an authorized signature and company stamp.</em>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/emp-salary.js"></script>
+</body>
+
+</html>

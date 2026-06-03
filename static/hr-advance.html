@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>อนุมัติเบิก — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">💳 อนุมัติการเบิก</div>
+            <div class="page-sub">จัดการและอนุมัติคำขอเบิกเงินของพนักงาน</div>
+          </div>
+        </div>
+
+        <!-- Stats summary -->
+        <div class="hr-stats-grid" id="hr-adv-stats"></div>
+
+        <!-- Filter Tabs -->
+        <div class="rq-tabs">
+          <button class="rq-tab active" onclick="filterAdv('pending',this)">
+            <span class="rq-tab-icon">⏳</span> รออนุมัติ
+            <span class="rq-tab-count" id="tab-adv-pending-count"></span>
+          </button>
+          <button class="rq-tab" onclick="filterAdv('approved',this)">
+            <span class="rq-tab-icon">✅</span> อนุมัติแล้ว
+          </button>
+          <button class="rq-tab" onclick="filterAdv('rejected',this)">
+            <span class="rq-tab-icon">❌</span> ปฏิเสธ
+          </button>
+          <button class="rq-tab" onclick="filterAdv('',this)">
+            <span class="rq-tab-icon">📋</span> ทั้งหมด
+          </button>
+        </div>
+
+        <!-- Advance requests list -->
+        <div class="rq-list" id="hr-adv-list"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Slip -->
+  <div class="modal-bg" id="uploadSlipModal">
+    <div class="modal">
+      <div class="modal-title">📎 อัปโหลดสลิปโอนเงิน</div>
+      <input type="hidden" id="us-id">
+      <input type="hidden" id="us-type">
+      <div class="rq-fg">
+        <label class="rq-label">
+          <span class="rq-label-icon">🖼️</span> เลือกไฟล์รูปภาพสลิป
+        </label>
+        <input type="file" id="us-file" accept="image/*,.pdf" class="rq-input" style="padding:10px;">
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('uploadSlipModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="submitUploadSlip()">📤 อัปโหลด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hr-advance.js"></script>
+</body>
+</html>

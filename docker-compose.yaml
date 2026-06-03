@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  hr-v2:
+    build: .
+    container_name: sunsolar-hr-v2
+    ports:
+      - "5050:5000"
+    volumes:
+      - ./hr.db:/app/hr.db      # ข้อมูลอยู่นอก container ไม่หายเมื่อ restart
+    environment:
+      - DB_PATH=/app/hr.db
+      - SECRET_KEY=sunsolar-change-this-in-production
+    restart: always

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SunSolar HR — เข้าสู่ระบบ</title>
+  <meta name="description" content="ระบบจัดการ HR สำหรับ TP SunSolar — เข้าสู่ระบบเพื่อจัดการข้อมูลพนักงาน">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ── SOLAR LOGIN ───────────────────────────────────────────────────── -->
+  <div class="lux-login-wrap">
+    <!-- Floating Orbs -->
+    <div class="lux-orb lux-orb-1"></div>
+    <div class="lux-orb lux-orb-2"></div>
+    <div class="lux-orb lux-orb-3"></div>
+
+    <!-- Rising Particles -->
+    <div class="lux-particle"></div>
+    <div class="lux-particle"></div>
+    <div class="lux-particle"></div>
+    <div class="lux-particle"></div>
+    <div class="lux-particle"></div>
+    <div class="lux-particle"></div>
+
+    <div class="lux-login-box anim-fade-up">
+      <div class="lux-login-header">
+        <img src="img/logo.png" alt="T.P. Sunsolar HR" class="lux-logo-img">
+        <div class="lux-login-sub">ระบบจัดการ HR — Enterprise HR Management</div>
+      </div>
+
+      <div id="loginErr" class="lux-alert hidden"></div>
+
+      <div class="lux-form">
+        <div class="lux-fg">
+          <label for="lu">ชื่อผู้ใช้ (Username)</label>
+          <div class="lux-input-wrap">
+            <span class="lux-input-icon">👤</span>
+            <input id="lu" type="text" placeholder="กรอกชื่อผู้ใช้งาน..." autocomplete="username">
+          </div>
+        </div>
+        <div class="lux-fg">
+          <label for="lp">รหัสผ่าน (Password)</label>
+          <div class="lux-input-wrap">
+            <span class="lux-input-icon">🔒</span>
+            <input id="lp" type="password" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password">
+          </div>
+        </div>
+
+        <button id="loginBtn" class="lux-btn-primary" onclick="doLogin()">
+          เข้าสู่ระบบ <span class="lux-btn-icon">→</span>
+        </button>
+      </div>
+
+      <div class="lux-hint-box">
+        <div class="lux-hint-title">หากยังไม่มี Username และ Password โปรดติดต่อฝ่ายทรัพยากรบุคคล (HR) เพื่อขอรับบัญชีผู้ใช้งาน</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    // ── ตรวจสอบว่า login แล้วหรือยัง ────────────────────────────
+    async function boot() {
+      const r = await api('/me');
+      if (r.logged_in) {
+        const role = r.role || 'employee';
+        if (role === 'admin' || role === 'hr') {
+          window.location.href = '/hr-dashboard.html';
+        } else {
+          window.location.href = '/dashboard.html';
+        }
+      }
+    }
+
+    async function doLogin() {
+      const u = document.getElementById('lu').value.trim();
+      const p = document.getElementById('lp').value;
+      const err = document.getElementById('loginErr');
+      const btn = document.getElementById('loginBtn');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span style="opacity:0.7">กำลังเข้าสู่ระบบ…</span>';
+      const r = await api('/login', 'POST', { username: u, password: p });
+      if (r.status === 'success') {
+        const role = r.user.role || 'employee';
+        btn.innerHTML = '✓ สำเร็จ! <span class="lux-btn-icon">→</span>';
+        btn.style.background = 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)';
+        setTimeout(() => {
+          if (role === 'admin' || role === 'hr') {
+            window.location.href = '/hr-dashboard.html';
+          } else {
+            window.location.href = '/dashboard.html';
+          }
+        }, 400);
+      } else {
+        err.textContent = r.message || 'เข้าสู่ระบบไม่สำเร็จ';
+        err.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = 'เข้าสู่ระบบ <span class="lux-btn-icon">→</span>';
+      }
+    }
+
+    document.getElementById('lp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+    document.getElementById('lu').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('lp').focus();
+    });
+
+    boot();
+  </script>
+</body>
+</html>

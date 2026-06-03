@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>เบิกเงิน — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">💳 เบิกเงินล่วงหน้า</div>
+            <div class="page-sub">ส่งคำขอเบิกเงินล่วงหน้าและตรวจสอบสถานะ</div>
+          </div>
+        </div>
+
+        <!-- Success / Error message -->
+        <div id="adv-msg" class="rq-alert hidden">
+          <div class="rq-alert-icon">✅</div>
+          <div class="rq-alert-text"></div>
+        </div>
+
+        <div class="rq-layout">
+          <!-- Left: Form -->
+          <div class="rq-form-card">
+            <div class="rq-form-header">
+              <div class="rq-form-icon rq-fi-adv">💰</div>
+              <div>
+                <div class="rq-form-title">แบบฟอร์มเบิกเงิน</div>
+                <div class="rq-form-sub">กรุณากรอกจำนวนเงินและเหตุผล</div>
+              </div>
+            </div>
+
+            <div class="rq-form-body">
+              <div class="rq-fg">
+                <label class="rq-label">
+                  <span class="rq-label-icon">฿</span> จำนวนเงิน (บาท)
+                </label>
+                <div class="rq-amount-wrap">
+                  <input type="number" id="adv-amount" class="rq-input rq-amount-input" placeholder="0.00" min="0" step="100">
+                  <span class="rq-amount-suffix">บาท</span>
+                </div>
+              </div>
+
+              <div class="rq-fg">
+                <label class="rq-label">
+                  <span class="rq-label-icon">💬</span> เหตุผล
+                </label>
+                <textarea id="adv-reason" class="rq-input rq-textarea" placeholder="ระบุเหตุผลการเบิกเงิน..." rows="3"></textarea>
+              </div>
+
+              <button class="rq-submit rq-submit-adv" onclick="submitAdv()">
+                <span>📤</span> ส่งคำขอเบิกเงิน
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: History -->
+          <div class="rq-side rq-side-full">
+            <div class="rq-history-card rq-history-tall">
+              <div class="rq-history-header">
+                <span>📜 ประวัติการเบิก</span>
+              </div>
+              <div class="rq-history-body" id="adv-hist">
+                <div class="rq-bal-loading">กำลังโหลด...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/emp-advance.js"></script>
+</body>
+</html>

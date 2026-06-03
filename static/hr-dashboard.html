@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ภาพรวม HR — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">ภาพรวม HR</div>
+            <div class="page-sub" id="hr-date"></div>
+          </div>
+        </div>
+        <div class="hr-stats-grid">
+          <!-- พนักงานทั้งหมด -->
+          <div class="hr-sc hr-sc-blue">
+            <div class="hr-sc-icon">👥</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">พนักงานทั้งหมด</div>
+              <div class="hr-sc-val">
+                <span id="hd-total">—</span>
+                <span class="hr-sc-unit">คน</span>
+              </div>
+            </div>
+          </div>
+          <!-- มาวันนี้ -->
+          <div class="hr-sc hr-sc-green">
+            <div class="hr-sc-icon">✅</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">มาวันนี้</div>
+              <div class="hr-sc-val">
+                <span id="hd-present">—</span>
+                <span class="hr-sc-unit">คน</span>
+              </div>
+            </div>
+          </div>
+          <!-- ลาวันนี้ -->
+          <div class="hr-sc hr-sc-orange">
+            <div class="hr-sc-icon">🤒</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">ลาวันนี้</div>
+              <div class="hr-sc-val">
+                <span id="hd-leave">—</span>
+                <span class="hr-sc-unit">คน</span>
+              </div>
+            </div>
+          </div>
+          <!-- รออนุมัติลา -->
+          <div class="hr-sc hr-sc-yellow">
+            <div class="hr-sc-icon">⏳</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">รออนุมัติลา</div>
+              <div class="hr-sc-val">
+                <span id="hd-pleave">—</span>
+                <span class="hr-sc-unit">รายการ</span>
+              </div>
+            </div>
+          </div>
+          <!-- รออนุมัติเบิก -->
+          <div class="hr-sc hr-sc-purple">
+            <div class="hr-sc-icon">💳</div>
+            <div class="hr-sc-info">
+              <div class="hr-sc-label">รออนุมัติเบิก</div>
+              <div class="hr-sc-val">
+                <span id="hd-padv">—</span>
+                <span class="hr-sc-unit">รายการ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Detail Cards Grid ────────────────────────────── -->
+        <div class="hr-detail-grid">
+
+          <!-- เบิก 5 รายการล่าสุด -->
+          <div class="hr-detail-card">
+            <div class="hr-detail-hdr">
+              <div class="hr-detail-icon hr-di-purple">💳</div>
+              <div>
+                <div class="hr-detail-title">เบิกล่าสุด 5 รายการ</div>
+                <div class="hr-detail-sub">รายการเบิกเงินล่าสุด</div>
+              </div>
+            </div>
+            <div class="hr-detail-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ลำดับ</th>
+                    <th>ชื่อพนักงาน</th>
+                    <th>จำนวน</th>
+                    <th>สถานะ</th>
+                    <th>วันที่</th>
+                  </tr>
+                </thead>
+                <tbody id="hd-advances">
+                  <tr>
+                    <td colspan="5" class="empty">กำลังโหลด...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- สถิติมาสาย Top 5 -->
+          <div class="hr-detail-card">
+            <div class="hr-detail-hdr">
+              <div class="hr-detail-icon hr-di-orange">⏰</div>
+              <div>
+                <div class="hr-detail-title">สถิติมาสาย Top 5</div>
+                <div class="hr-detail-sub" id="hd-late-period">เดือนนี้</div>
+              </div>
+            </div>
+            <div class="hr-detail-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ลำดับ</th>
+                    <th>ชื่อพนักงาน</th>
+                    <th>ตำแหน่ง</th>
+                    <th>จำนวนครั้ง</th>
+                    <th>สายสุด</th>
+                  </tr>
+                </thead>
+                <tbody id="hd-late">
+                  <tr>
+                    <td colspan="5" class="empty">กำลังโหลด...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- มาเร็ว Top 5 -->
+          <div class="hr-detail-card">
+            <div class="hr-detail-hdr">
+              <div class="hr-detail-icon hr-di-green">🏆</div>
+              <div>
+                <div class="hr-detail-title">มาทำงานเร็ว Top 5</div>
+                <div class="hr-detail-sub" id="hd-early-period">เดือนนี้</div>
+              </div>
+            </div>
+            <div class="hr-detail-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ลำดับ</th>
+                    <th>ชื่อพนักงาน</th>
+                    <th>ตำแหน่ง</th>
+                    <th>เข้าเร็วสุด</th>
+                    <th>จำนวนวัน</th>
+                  </tr>
+                </thead>
+                <tbody id="hd-early">
+                  <tr>
+                    <td colspan="5" class="empty">กำลังโหลด...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hr-dashboard.js"></script>
+</body>
+
+</html>

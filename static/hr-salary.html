@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>เงินเดือนรวม — SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+
+        <div class="page-header">
+          <div class="page-title">สรุปเงินเดือน</div>
+          <div class="mnav" style="margin:0;"><button class="btn btn-sm" onclick="salM(-1)">◀</button><span
+              class="mnav-label" id="sal-ml"></span><button class="btn btn-sm" onclick="salM(1)">▶</button></div>
+        </div>
+        <div class="stats-grid">
+          <div class="sc">
+            <div class="sc-label">เงินเดือนรวม</div>
+            <div class="sc-val" id="sal-base">—</div>
+          </div>
+          <div class="sc">
+            <div class="sc-label">จ่ายจริงรวม</div>
+            <div class="sc-val" id="sal-net">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อ</th>
+                  <th>ตำแหน่ง</th>
+                  <th>ฐาน ฿</th>
+                  <th>OT ฿</th>
+                  <th>โบนัส ฿</th>
+                  <th>เงินพิเศษ ฿</th>
+                  <th>ลาไม่รับเงิน</th>
+                  <th>สาย ฿</th>
+                  <th>ประกัน</th>
+                  <th>เบิก</th>
+                  <th>หักอื่นๆ ฿</th>
+                  <th>สุทธิ ฿</th>
+                  <th>แก้ไข</th>
+                </tr>
+              </thead>
+              <tbody id="sal-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Salary -->
+  <div class="modal-bg" id="editSalModal">
+    <div class="modal">
+      <div class="modal-title">แก้ไขเงินเดือน — <span id="es-name"></span></div>
+      <input type="hidden" id="es-eid">
+      <div class="form-row">
+        <div class="fg"><label>เงินเดือนฐาน</label><input type="number" id="es-base"></div>
+        <div class="fg"><label>OT (฿)</label><input type="number" id="es-ot"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label style="color:#10b981;">โบนัส (+)</label><input type="number" id="es-bonus"></div>
+        <div class="fg"><label style="color:#10b981;">เงินพิเศษ (+)</label><input type="number" id="es-special"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>ประกันสังคม</label><input type="number" id="es-soc"></div>
+        <div class="fg"><label>เบิกล่วงหน้า</label><input type="number" id="es-adv"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>หักอื่นๆ</label><input type="number" id="es-other"></div>
+      </div>
+      <div class="form-row" style="background:#fef2f2;border-radius:8px;padding:10px;margin-top:4px;">
+        <div class="fg"><label style="color:#dc2626;">💸 หักลางานไม่รับเงิน (฿)</label><input type="number" id="es-unpaid" step="0.01" min="0" style="border-color:#fca5a5;"></div>
+        <div class="fg"><label style="color:#d97706;">⏰ หักมาสาย (฿)</label><input type="number" id="es-late" step="0.01" min="0" style="border-color:#fcd34d;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('editSalModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveEditSal()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Slip -->
+  <div class="modal-bg" id="uploadSlipModal">
+    <div class="modal">
+      <div class="modal-title">อัปโหลดสลิปโอนเงิน</div>
+      <input type="hidden" id="us-id">
+      <input type="hidden" id="us-type">
+      <div class="form-row">
+        <div class="fg">
+          <label>เลือกไฟล์รูปภาพสลิป</label>
+          <input type="file" id="us-file" accept="image/*,.pdf" style="padding:10px 0;">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('uploadSlipModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="submitUploadSlip()">อัปโหลด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/hr-salary.js"></script>
+</body>
+
+</html>

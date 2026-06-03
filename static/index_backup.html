@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SunSolar HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f4f2;
+      --s: #fff;
+      --b: #e2e2de;
+      --b2: #ccc;
+      --t: #1a1a18;
+      --t2: #5a5a56;
+      --t3: #9a9a96;
+      --green: #0F6E56;
+      --gbg: #E1F5EE;
+      --gm: #1D9E75;
+      --blue: #185FA5;
+      --bbg: #E6F1FB;
+      --red: #A32D2D;
+      --rbg: #FCEBEB;
+      --am: #7a4a08;
+      --abg: #FAEEDA;
+      --r: 8px;
+      --rl: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--t);
+      font-size: 14px;
+    }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background: var(--s);
+      border: 1px solid var(--b);
+      border-radius: var(--rl);
+      padding: 36px 40px;
+      width: 360px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+    }
+
+    .login-logo {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .login-logo span {
+      color: var(--gm);
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 12px;
+      color: var(--t3);
+      margin-bottom: 28px;
+    }
+
+    .hint-box {
+      background: var(--bg);
+      border-radius: var(--r);
+      padding: 10px 14px;
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 16px;
+      line-height: 1.8;
+    }
+
+    /* App */
+    .app {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 210px;
+      background: var(--s);
+      border-right: 1px solid var(--b);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--s);
+      border-bottom: 1px solid var(--b);
+      padding: 0 20px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .brand {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--b);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .brand-name span {
+      color: var(--gm);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 1px;
+    }
+
+    .nav-sec {
+      padding: 10px 14px 4px;
+      font-size: 10px;
+      color: var(--t3);
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      margin: 1px 8px;
+      border-radius: var(--r);
+      font-size: 13px;
+      color: var(--t2);
+      cursor: pointer;
+      transition: .12s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg);
+      color: var(--t);
+    }
+
+    .nav-item.active {
+      background: var(--gbg);
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .nav-item .ic {
+      width: 16px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--b);
+      margin: 6px 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 7px 14px;
+      border-radius: var(--r);
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid var(--b2);
+      background: var(--s);
+      color: var(--t);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .12s;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
+    .btn-primary {
+      background: var(--gm);
+      color: #fff;
+      border-color: var(--gm);
+    }
+
+    .btn-primary:hover {
+      background: var(--green);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .btn-approve {
+      background: var(--gbg);
+      color: var(--green);
+      border-color: #9FE1CB;
+    }
+
+    .btn-reject {
+      background: var(--rbg);
+      color: var(--red);
+      border-color: #F7C1C1;
+    }
+
+    .btn-ghost {
+      border: none;
+      background: none;
+      color: var(--t2);
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--red);
+    }
+
+    /* Cards */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--t2);
+      margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sc {
+      background: var(--s);
+      border: 1px solid var(--b);
+      border-radius: var(--rl);
+      padding: 14px 16px;
+    }
+
+    .sc-label {
+      font-size: 11px;
+      color: var(--t2);
+      margin-bottom: 5px;
+    }
+
+    .sc-val {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .sc-sub {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--s);
+      border: 1px solid var(--b);
+      border-radius: var(--rl);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Table */
+    .tw {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--b);
+      font-size: 13px;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t2);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(0, 0, 0, .015);
+    }
+
+    /* Badges */
+    .bdg {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 500;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .bdg-work {
+      background: var(--gbg);
+      color: var(--green);
+    }
+
+    .bdg-leave {
+      background: var(--abg);
+      color: var(--am);
+    }
+
+    .bdg-off {
+      background: var(--bg);
+      color: var(--t3);
+    }
+
+    .bdg-absent {
+      background: var(--rbg);
+      color: var(--red);
+    }
+
+    .bdg-pending {
+      background: var(--abg);
+      color: var(--am);
+    }
+
+    .bdg-approved {
+      background: var(--gbg);
+      color: var(--green);
+    }
+
+    .bdg-rejected {
+      background: var(--rbg);
+      color: var(--red);
+    }
+
+    .rbadge {
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .rb-emp {
+      background: var(--bbg);
+      color: var(--blue);
+    }
+
+    .rb-admin {
+      background: var(--gbg);
+      color: var(--green);
+    }
+
+    .rb-hr {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Leave bars */
+    .lbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--b);
+    }
+
+    .lbar:last-child {
+      border-bottom: none;
+    }
+
+    .lbar-name {
+      font-size: 13px;
+      width: 88px;
+      flex-shrink: 0;
+    }
+
+    .lbar-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .lbar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .lb-sick {
+      background: var(--gm);
+    }
+
+    .lb-personal {
+      background: var(--blue);
+    }
+
+    .lb-vac {
+      background: #7F77DD;
+    }
+
+    .lbar-num {
+      font-size: 12px;
+      color: var(--t2);
+      width: 70px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-hdr {
+      font-size: 11px;
+      text-align: center;
+      color: var(--t3);
+      padding: 4px 2px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .cal-day.work {
+      background: var(--gbg);
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .cal-day.leave {
+      background: var(--abg);
+      color: var(--am);
+    }
+
+    .cal-day.off {
+      background: var(--bg);
+      color: var(--t3);
+    }
+
+    .cal-day.absent {
+      background: var(--rbg);
+      color: var(--red);
+    }
+
+    .cal-day.today {
+      outline: 2px solid var(--gm);
+      outline-offset: -1px;
+    }
+
+    .cal-day.empty {
+      background: none;
+    }
+
+    /* Slip */
+    .slip-shdr {
+      background: var(--bg);
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t2);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--b);
+      font-size: 13px;
+    }
+
+    .slip-row:last-child {
+      border-bottom: none;
+    }
+
+    .slip-footer {
+      background: var(--gbg);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #9FE1CB;
+    }
+
+    /* Forms */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .fg {
+      margin-bottom: 13px;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 12px;
+      color: var(--t2);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 11px;
+      border: 1px solid var(--b2);
+      border-radius: var(--r);
+      font-size: 13px;
+      background: var(--s);
+      color: var(--t);
+      font-family: inherit;
+      transition: .12s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gm);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    /* Month nav */
+    .mnav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mnav-label {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 130px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      padding: 6px 14px;
+      border-radius: var(--r);
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--t2);
+      border: 1px solid transparent;
+    }
+
+    .tab.active {
+      background: var(--s);
+      border-color: var(--b);
+      color: var(--t);
+      font-weight: 500;
+    }
+
+    .tab:hover:not(.active) {
+      background: var(--bg);
+    }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--s);
+      border-radius: var(--rl);
+      padding: 22px 24px;
+      width: 460px;
+      max-width: 95vw;
+      border: 1px solid var(--b);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .modal-foot {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    /* Utils */
+    .tc {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .tr {
+      color: var(--red);
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px;
+      color: var(--t3);
+      font-size: 13px;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: var(--r);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .alert-ok {
+      background: var(--gbg);
+      color: var(--green);
+    }
+
+    .alert-err {
+      background: var(--rbg);
+      color: var(--red);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── LOGIN ───────────────────────────────────────────────────── -->
+  <div id="loginPage" class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">TP <span>SunSolar</span></div>
+      <div class="login-sub">ระบบจัดการพนักงาน · HR System</div>
+      <div id="loginErr" class="alert alert-err hidden"></div>
+      <div class="fg"><label>ชื่อผู้ใช้</label><input id="lu" type="text" placeholder="username"
+          autocomplete="username"></div>
+      <div class="fg"><label>รหัสผ่าน</label><input id="lp" type="password" placeholder="password"
+          autocomplete="current-password"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;"
+        onclick="doLogin()">เข้าสู่ระบบ</button>
+      <div class="hint-box">
+        <strong>บัญชีเริ่มต้น</strong><br>
+        Admin: <code>admin</code> / <code>password123</code><br>
+        พนักงาน: ชื่อเล่น เช่น <code>บาส</code> / <code>1234</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── APP ─────────────────────────────────────────────────────── -->
+  <div id="appPage" class="app hidden">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="brand">
+        <div class="brand-name">TP <span>SunSolar</span> HR</div>
+        <div class="brand-sub">ระบบจัดการพนักงาน</div>
+      </div>
+      <!-- Employee nav -->
+      <div id="empNav">
+        <div class="nav-sec">เมนูพนักงาน</div>
+        <div class="nav-item active" onclick="goto('dashboard',this)"><span class="ic">⊞</span>ภาพรวม</div>
+        <div class="nav-item" onclick="goto('attendance',this)"><span class="ic">◷</span>เวลาทำงาน</div>
+        <div class="nav-item" onclick="goto('leave-bal',this)"><span class="ic">📋</span>สิทธิ์การลา</div>
+        <div class="nav-item" onclick="goto('salary',this)"><span class="ic">฿</span>สลิปเงินเดือน</div>
+        <div class="nav-item" onclick="goto('req-leave',this)"><span class="ic">✉</span>ยื่นขอลา</div>
+        <div class="nav-item" onclick="goto('advance',this)"><span class="ic">💳</span>เบิกเงิน</div>
+        <div class="divider"></div>
+        <div class="nav-item" onclick="goto('change-pw',this)"><span class="ic">🔑</span>เปลี่ยนรหัสผ่าน</div>
+        <div class="nav-item btn-ghost" onclick="doLogout()"><span class="ic">→</span>ออกจากระบบ</div>
+      </div>
+      <!-- Admin nav -->
+      <div id="adminNav" class="hidden">
+        <div class="nav-sec">เมนู Admin</div>
+        <div class="nav-item active" onclick="goto('hr-dash',this)"><span class="ic">⊞</span>ภาพรวม HR</div>
+        <div class="nav-item" onclick="goto('hr-emp',this)"><span class="ic">👥</span>ข้อมูลพนักงาน</div>
+        <div class="nav-item" onclick="goto('hr-time',this)"><span class="ic">◷</span>ลงเวลา/แก้ไข</div>
+        <div class="nav-item" onclick="goto('hr-leave',this)"><span class="ic">✓</span>อนุมัติการลา</div>
+        <div class="nav-item" onclick="goto('hr-salary',this)"><span class="ic">฿</span>เงินเดือนรวม</div>
+        <div class="nav-item" onclick="goto('hr-adv',this)"><span class="ic">💳</span>อนุมัติเบิก</div>
+        <div class="divider"></div>
+        <div class="nav-item" onclick="window.location.href='/api/backup'"><span class="ic">💾</span>สำรองข้อมูล</div>
+        <div class="nav-item" onclick="goto('change-pw',this)"><span class="ic">🔑</span>เปลี่ยนรหัสผ่าน</div>
+        <div class="nav-item btn-ghost" onclick="doLogout()"><span class="ic">→</span>ออกจากระบบ</div>
+      </div>
+      <!-- HR nav (hr role เท่านั้น) -->
+      <div id="hrNav" class="hidden">
+        <div class="nav-sec">เมนู HR</div>
+        <div class="nav-item active" onclick="goto('hr-dash',this)"><span class="ic">⊞</span>ภาพรวม HR</div>
+        <div class="nav-item" onclick="goto('hr-emp',this)"><span class="ic">👥</span>ข้อมูลพนักงาน</div>
+        <div class="nav-item" onclick="goto('hr-time',this)"><span class="ic">◷</span>ลงเวลา/แก้ไข</div>
+        <div class="nav-item" onclick="goto('hr-leave',this)"><span class="ic">✓</span>อนุมัติการลา</div>
+        <div class="nav-item" onclick="goto('hr-salary',this)"><span class="ic">฿</span>เงินเดือนรวม</div>
+        <div class="divider"></div>
+        <div class="nav-item" onclick="goto('change-pw',this)"><span class="ic">🔑</span>เปลี่ยนรหัสผ่าน</div>
+        <div class="nav-item btn-ghost" onclick="doLogout()"><span class="ic">→</span>ออกจากระบบ</div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="rbadge rb-emp" id="roleBadge">พนักงาน</span>
+          <span id="topName" style="font-size:13px;font-weight:500;"></span>
+        </div>
+        <span id="topDate" style="font-size:12px;color:var(--t2);"></span>
+      </div>
+      <div class="content">
+
+        <!-- EMP: Dashboard -->
+        <div class="section active" id="sec-dashboard">
+          <div class="page-header">
+            <div>
+              <div class="page-title">ภาพรวมของฉัน</div>
+              <div class="page-sub" id="dash-period"></div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="sc">
+              <div class="sc-label">วันทำงาน</div>
+              <div class="sc-val" id="ds-work">—</div>
+              <div class="sc-sub">วัน เดือนนี้</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">ลา/หยุด</div>
+              <div class="sc-val" id="ds-off">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">ลาป่วยเหลือ</div>
+              <div class="sc-val" id="ds-sick">—</div>
+              <div class="sc-sub">วัน</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">เงินเดือน</div>
+              <div class="sc-val" id="ds-sal">—</div>
+              <div class="sc-sub">฿/เดือน</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">สิทธิ์การลาคงเหลือ</div>
+            <div class="lbar">
+              <div class="lbar-name">ลาป่วย</div>
+              <div class="lbar-track">
+                <div class="lbar-fill lb-sick" id="bar-sick"></div>
+              </div>
+              <div class="lbar-num" id="num-sick"></div>
+            </div>
+            <div class="lbar">
+              <div class="lbar-name">ลากิจ</div>
+              <div class="lbar-track">
+                <div class="lbar-fill lb-personal" id="bar-personal"></div>
+              </div>
+              <div class="lbar-num" id="num-personal"></div>
+            </div>
+            <div class="lbar">
+              <div class="lbar-name">ลาพักร้อน</div>
+              <div class="lbar-track">
+                <div class="lbar-fill lb-vac" id="bar-vac"></div>
+              </div>
+              <div class="lbar-num" id="num-vac"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">คำขอล่าสุด</div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่ยื่น</th>
+                    <th>ประเภท</th>
+                    <th>ตั้งแต่</th>
+                    <th>วัน</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-leaves"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMP: Attendance -->
+        <div class="section" id="sec-attendance">
+          <div class="page-header">
+            <div class="page-title">บันทึกเวลาทำงาน</div>
+          </div>
+          <div class="card">
+            <div class="mnav"><button class="btn btn-sm" onclick="attM(-1)">◀</button><span class="mnav-label"
+                id="att-ml"></span><button class="btn btn-sm" onclick="attM(1)">▶</button></div>
+            <div style="display:flex;gap:14px;margin-bottom:10px;font-size:12px;color:var(--t2);">
+              <span><span
+                  style="display:inline-block;width:10px;height:10px;background:var(--gbg);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>มา</span>
+              <span><span
+                  style="display:inline-block;width:10px;height:10px;background:var(--abg);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>ลา</span>
+              <span><span
+                  style="display:inline-block;width:10px;height:10px;background:var(--bg);border:1px solid var(--b);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>หยุด</span>
+            </div>
+            <div class="cal-grid" id="att-cal"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">รายละเอียดเวลาเข้า-ออก</div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่</th>
+                    <th>สถานะ</th>
+                    <th>เข้างาน</th>
+                    <th>ออกงาน</th>
+                    <th>ชม.</th>
+                  </tr>
+                </thead>
+                <tbody id="att-detail"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMP: Leave Balance -->
+        <div class="section" id="sec-leave-bal">
+          <div class="page-header">
+            <div class="page-title">สิทธิ์การลา</div>
+          </div>
+          <div class="stats-grid" id="leave-stat-grid"></div>
+          <div class="card">
+            <div class="card-title">ประวัติการลา</div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่ยื่น</th>
+                    <th>ประเภท</th>
+                    <th>ตั้งแต่</th>
+                    <th>ถึง</th>
+                    <th>วัน</th>
+                    <th>เหตุผล</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="leave-hist"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMP: Salary -->
+        <div class="section" id="sec-salary">
+          <div class="page-header">
+            <div>
+              <div class="page-title">สลิปเงินเดือน</div>
+              <div class="page-sub" id="slip-period"></div>
+            </div>
+          </div>
+          <div class="card" style="max-width:500px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+              <div>
+                <div style="font-size:16px;font-weight:600;" id="slip-name"></div>
+                <div style="font-size:12px;color:var(--t2);" id="slip-pos"></div>
+              </div>
+              <div style="text-align:right;font-size:12px;color:var(--t2);">TP SunSolar Solution</div>
+            </div>
+            <div style="border:1px solid var(--b);border-radius:var(--r);overflow:hidden;">
+              <div class="slip-shdr">รายได้</div>
+              <div id="slip-income"></div>
+              <div class="slip-shdr">รายการหัก</div>
+              <div id="slip-deduct"></div>
+              <div class="slip-footer">
+                <span style="font-size:14px;font-weight:600;color:var(--green);">เงินสุทธิ</span>
+                <span style="font-size:20px;font-weight:700;color:var(--green);" id="slip-net"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMP: Request Leave -->
+        <div class="section" id="sec-req-leave">
+          <div class="page-header">
+            <div class="page-title">ยื่นขอวันลา</div>
+          </div>
+          <div class="card" style="max-width:500px;">
+            <div id="req-msg" class="alert alert-ok hidden"></div>
+            <div class="fg"><label>ประเภทการลา</label><select id="req-type">
+                <option>ลาป่วย</option>
+                <option>ลากิจ</option>
+                <option>ลาพักร้อน</option>
+                <option>ลาคลอด</option>
+              </select></div>
+            <div class="form-row">
+              <div class="fg"><label>วันที่เริ่ม</label><input type="date" id="req-start"></div>
+              <div class="fg"><label>วันที่สิ้นสุด</label><input type="date" id="req-end"></div>
+            </div>
+            <div class="fg"><label>เหตุผล</label><textarea id="req-reason" placeholder="ระบุเหตุผล..."></textarea></div>
+            <button class="btn btn-primary" onclick="submitLeave()">ส่งคำขอลา</button>
+          </div>
+        </div>
+
+        <!-- EMP: Advance -->
+        <div class="section" id="sec-advance">
+          <div class="page-header">
+            <div class="page-title">เบิกเงินล่วงหน้า</div>
+          </div>
+          <div class="card" style="max-width:500px;">
+            <div id="adv-msg" class="alert alert-ok hidden"></div>
+            <div class="fg"><label>จำนวนเงิน (บาท)</label><input type="number" id="adv-amount" placeholder="0"></div>
+            <div class="fg"><label>เหตุผล</label><textarea id="adv-reason" placeholder="ระบุเหตุผล..."></textarea></div>
+            <button class="btn btn-primary" onclick="submitAdv()">ส่งคำขอเบิก</button>
+          </div>
+          <div class="card">
+            <div class="card-title">ประวัติการเบิก</div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่</th>
+                    <th>จำนวน</th>
+                    <th>เหตุผล</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="adv-hist"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="section" id="sec-change-pw">
+          <div class="page-header">
+            <div class="page-title">เปลี่ยนรหัสผ่าน</div>
+          </div>
+          <div class="card" style="max-width:400px;">
+            <div id="pw-msg" class="alert hidden"></div>
+            <div class="fg"><label>รหัสผ่านเดิม</label><input type="password" id="pw-old"></div>
+            <div class="fg"><label>รหัสผ่านใหม่</label><input type="password" id="pw-new"></div>
+            <div class="fg"><label>ยืนยันรหัสผ่านใหม่</label><input type="password" id="pw-cf"></div>
+            <button class="btn btn-primary" onclick="changePw()">บันทึก</button>
+          </div>
+        </div>
+
+        <!-- ADMIN: Dashboard -->
+        <div class="section" id="sec-hr-dash">
+          <div class="page-header">
+            <div>
+              <div class="page-title">ภาพรวม HR</div>
+              <div class="page-sub" id="hr-date"></div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="sc">
+              <div class="sc-label">พนักงานทั้งหมด</div>
+              <div class="sc-val" id="hd-total">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">มาวันนี้</div>
+              <div class="sc-val" id="hd-present">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">ลาวันนี้</div>
+              <div class="sc-val" id="hd-leave">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">รออนุมัติลา</div>
+              <div class="sc-val" id="hd-pleave">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">รออนุมัติเบิก</div>
+              <div class="sc-val" id="hd-padv">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">รายชื่อพนักงาน</div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>ชื่อ</th>
+                    <th>ตำแหน่ง</th>
+                    <th>เงินเดือน</th>
+                    <th>ลาป่วยเหลือ</th>
+                  </tr>
+                </thead>
+                <tbody id="hd-emp-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: Employees -->
+        <div class="section" id="sec-hr-emp">
+          <div class="page-header">
+            <div>
+              <div class="page-title">ข้อมูลพนักงาน</div>
+              <div class="page-sub" id="emp-count-sub"></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddEmpModal()">+ เพิ่มพนักงาน</button>
+          </div>
+          <!-- Search bar -->
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <input id="emp-search" type="text" placeholder="ค้นหาชื่อ / ตำแหน่ง / username..." style="max-width:320px;"
+              oninput="renderEmpTable()">
+            <select id="emp-filter-role" onchange="renderEmpTable()" style="width:150px;">
+              <option value="">ทุก Role</option>
+              <option value="admin">Admin</option>
+              <option value="hr">HR</option>
+              <option value="employee">Employee</option>
+            </select>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>ชื่อ-ตำแหน่ง</th>
+                    <th>เงินเดือน</th>
+                    <th>วันเริ่มงาน</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>สิทธิ์ลา</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-emp-tbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: Time -->
+        <div class="section" id="sec-hr-time">
+          <div class="page-header">
+            <div class="page-title">ลงเวลา / แก้ไขเวลา</div>
+          </div>
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">
+              <div class="fg" style="margin:0;flex:1;min-width:180px;"><select id="hr-time-emp" onchange="loadHRTime()">
+                  <option value="">— เลือกพนักงาน —</option>
+                </select></div>
+              <div class="mnav" style="margin:0;"><button class="btn btn-sm" onclick="hrTimeM(-1)">◀</button><span
+                  class="mnav-label" id="hr-time-ml"></span><button class="btn btn-sm" onclick="hrTimeM(1)">▶</button>
+              </div>
+            </div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วัน</th>
+                    <th>สถานะ</th>
+                    <th>เข้างาน</th>
+                    <th>ออกงาน</th>
+                    <th>ชม.</th>
+                    <th>แก้ไข</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-time-tbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: Approve Leave -->
+        <div class="section" id="sec-hr-leave">
+          <div class="page-header">
+            <div class="page-title">อนุมัติการลา</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active" onclick="filterLeave('pending',this)">รออนุมัติ</div>
+            <div class="tab" onclick="filterLeave('approved',this)">อนุมัติแล้ว</div>
+            <div class="tab" onclick="filterLeave('rejected',this)">ปฏิเสธ</div>
+            <div class="tab" onclick="filterLeave('',this)">ทั้งหมด</div>
+          </div>
+          <div class="card">
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>พนักงาน</th>
+                    <th>ประเภท</th>
+                    <th>ช่วงวัน</th>
+                    <th>วัน</th>
+                    <th>เหตุผล</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-leave-tbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: Salary -->
+        <div class="section" id="sec-hr-salary">
+          <div class="page-header">
+            <div class="page-title">สรุปเงินเดือน</div>
+            <div class="mnav" style="margin:0;"><button class="btn btn-sm" onclick="salM(-1)">◀</button><span
+                class="mnav-label" id="sal-ml"></span><button class="btn btn-sm" onclick="salM(1)">▶</button></div>
+          </div>
+          <div class="stats-grid">
+            <div class="sc">
+              <div class="sc-label">เงินเดือนรวม</div>
+              <div class="sc-val" id="sal-base">—</div>
+            </div>
+            <div class="sc">
+              <div class="sc-label">จ่ายจริงรวม</div>
+              <div class="sc-val" id="sal-net">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ชื่อ</th>
+                    <th>ตำแหน่ง</th>
+                    <th>ฐาน ฿</th>
+                    <th>OT ฿</th>
+                    <th>ประกัน</th>
+                    <th>เบิก</th>
+                    <th>สุทธิ ฿</th>
+                    <th>แก้ไข</th>
+                  </tr>
+                </thead>
+                <tbody id="sal-tbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: Advance -->
+        <div class="section" id="sec-hr-adv">
+          <div class="page-header">
+            <div class="page-title">อนุมัติการเบิก</div>
+          </div>
+          <div class="card">
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>พนักงาน</th>
+                    <th>จำนวน ฿</th>
+                    <th>เหตุผล</th>
+                    <th>วันที่</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-adv-tbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit / Add Employee -->
+  <div class="modal-bg" id="empModal">
+    <div class="modal" style="width:560px;max-height:90vh;overflow-y:auto;">
+      <div class="modal-title" id="empModalTitle">แก้ไขข้อมูลพนักงาน</div>
+      <input type="hidden" id="em-id">
+
+      <div
+        style="font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--b);">
+        ข้อมูลส่วนตัว</div>
+      <div class="form-row">
+        <div class="fg"><label>ชื่อเล่น</label><input type="text" id="em-nick" placeholder="เช่น บาส"></div>
+        <div class="fg"><label>ชื่อจริง</label><input type="text" id="em-fname" placeholder="ชินดนัย"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>นามสกุล</label><input type="text" id="em-lname"></div>
+        <div class="fg"><label>ชื่อที่แสดง (full_name)</label><input type="text" id="em-fullname"
+            placeholder="บาส-ชินดนัย"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>ตำแหน่ง</label><input type="text" id="em-pos"></div>
+        <div class="fg"><label>สถานะ</label>
+          <select id="em-status">
+            <option>พนักงานประจำ</option>
+            <option>พนักงานทดลองงาน</option>
+            <option>พนักงานชั่วคราว</option>
+            <option>ลาออก</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>วันเริ่มงาน</label><input type="date" id="em-start"></div>
+        <div class="fg"></div>
+      </div>
+
+      <div
+        style="font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--b);">
+        ข้อมูลการเงิน</div>
+      <div class="form-row">
+        <div class="fg"><label>เงินเดือน (฿)</label><input type="number" id="em-sal"></div>
+        <div class="fg"><label>ค่าจ้างรายวัน (฿)</label><input type="number" id="em-daily"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>ประกันสังคม (฿/เดือน)</label><input type="number" id="em-soc"></div>
+        <div class="fg"></div>
+      </div>
+
+      <div
+        style="font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--b);">
+        สิทธิ์การลา</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div class="fg"><label>ลาป่วย (วัน)</label><input type="number" id="em-lsick"></div>
+        <div class="fg"><label>ลากิจ (วัน)</label><input type="number" id="em-lpersonal"></div>
+        <div class="fg"><label>ลาพักร้อน (วัน)</label><input type="number" id="em-lvac"></div>
+      </div>
+
+      <div
+        style="font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--b);">
+        บัญชีผู้ใช้งาน</div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Username</label>
+          <input type="text" id="em-user" placeholder="ชื่อผู้ใช้สำหรับเข้าระบบ" autocomplete="off">
+        </div>
+        <div class="fg">
+          <label>Role / ระดับสิทธิ์</label>
+          <select id="em-role">
+            <option value="employee">👤 Employee — พนักงาน (ดูข้อมูลตัวเอง)</option>
+            <option value="hr">👥 HR — ฝ่ายบุคคล (จัดการทั่วไป ยกเว้น Admin)</option>
+            <option value="admin">🔑 Admin — ผู้จัดการ (จัดการทั้งหมด)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label id="em-pw-label">รหัสผ่านใหม่ <span
+              style="color:var(--t3);font-weight:400;">(เว้นว่างถ้าไม่เปลี่ยน)</span></label>
+          <input type="password" id="em-pw" placeholder="ตั้งรหัสผ่านใหม่..." autocomplete="new-password">
+        </div>
+        <div class="fg">
+          <label>ยืนยันรหัสผ่าน</label>
+          <input type="password" id="em-pw2" placeholder="ยืนยันรหัสผ่าน..." autocomplete="new-password">
+        </div>
+      </div>
+      <div id="em-err" class="alert alert-err hidden"></div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('empModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveEmp()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Time -->
+  <div class="modal-bg" id="editTimeModal">
+    <div class="modal">
+      <div class="modal-title">แก้ไขเวลา — วันที่ <span id="et-day"></span></div>
+      <div class="fg"><label>สถานะ</label><select id="et-status">
+          <option>มา</option>
+          <option>หยุด</option>
+          <option>ลาป่วย</option>
+          <option>ลากิจ</option>
+          <option>ลาพักร้อน</option>
+          <option>ลาคลอด</option>
+          <option>ขาดงาน</option>
+        </select></div>
+      <div class="form-row">
+        <div class="fg"><label>เวลาเข้า</label><input type="time" id="et-in"></div>
+        <div class="fg"><label>เวลาออก</label><input type="time" id="et-out"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('editTimeModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveEditTime()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Salary -->
+  <div class="modal-bg" id="editSalModal">
+    <div class="modal">
+      <div class="modal-title">แก้ไขเงินเดือน — <span id="es-name"></span></div>
+      <input type="hidden" id="es-eid">
+      <div class="form-row">
+        <div class="fg"><label>เงินเดือนฐาน</label><input type="number" id="es-base"></div>
+        <div class="fg"><label>OT (฿)</label><input type="number" id="es-ot"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>โบนัส</label><input type="number" id="es-bonus"></div>
+        <div class="fg"><label>ประกันสังคม</label><input type="number" id="es-soc"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>เบิกล่วงหน้า</label><input type="number" id="es-adv"></div>
+        <div class="fg"><label>หักอื่นๆ</label><input type="number" id="es-other"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('editSalModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveEditSal()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Constants ──────────────────────────────────────────────────
+    const TH = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    let me = null, allEmps = [];
+    let _attM = new Date().getMonth() + 1, _attY = new Date().getFullYear();
+    let _hrTM = new Date().getMonth() + 1, _hrTY = new Date().getFullYear();
+    let _hrTE = null, _etDay = null;
+    let _salM = 3, _salY = 2026, _lvFilter = 'pending';
+
+    // ── API ────────────────────────────────────────────────────────
+    const api = async (path, method = 'GET', body = null) => {
+      // ตรวจสอบพอร์ตของหน้าเว็บ: ถ้าใช้ Live Server (ไม่ใช่พอร์ต 5000 หรือ 5050) ให้ส่งรีเควสไปที่พอร์ต 5000
+      const baseUrl = (window.location.port && window.location.port !== '5000' && window.location.port !== '5050')
+        ? 'http://localhost:5000'
+        : '';
+      const r = await fetch(baseUrl + '/api' + path, {
+        method,
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : null
+      });
+      return r.json().catch(() => ({}));
+    };
+    const fmt = n => n == null ? '—' : Number(n).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+    const fmtD = s => { if (!s) return '—'; try { return new Date(s).toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
+    const sbdg = s => {
+      if (!s) return '—';
+      if (s === 'มา') return `<span class="bdg bdg-work">มา</span>`;
+      if (s === 'หยุด') return `<span class="bdg bdg-off">หยุด</span>`;
+      if (s === 'ขาดงาน') return `<span class="bdg bdg-absent">ขาดงาน</span>`;
+      if (s.includes('ลา')) return `<span class="bdg bdg-leave">${s}</span>`;
+      return s;
+    };
+    const lbdg = s => ({
+      pending: '<span class="bdg bdg-pending">รออนุมัติ</span>',
+      approved: '<span class="bdg bdg-approved">อนุมัติแล้ว</span>',
+      rejected: '<span class="bdg bdg-rejected">ปฏิเสธ</span>'
+    }[s] || s);
+    const closeModal = id => document.getElementById(id).classList.remove('open');
+    document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => {
+      if (e.target === m) m.classList.remove('open');
+    }));
+
+    // ── Navigation ─────────────────────────────────────────────────
+    function goto(id, el) {
+      // ซ่อนทุก section แสดงเฉพาะ section ที่เลือก
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const sec = document.getElementById('sec-' + id);
+      if (sec) sec.classList.add('active');
+      // highlight nav item
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (el && el.classList && el.classList.contains('nav-item')) el.classList.add('active');
+      // โหลดข้อมูลของหน้านั้น
+      ({
+        'dashboard': loadDash, 'attendance': loadAtt, 'leave-bal': loadLeaveBal,
+        'salary': loadSalary, 'advance': loadAdvHist,
+        'hr-dash': loadHRDash, 'hr-emp': loadHREmp,
+        'hr-time': loadHRTime, 'hr-leave': () => loadHRLeave(_lvFilter),
+        'hr-salary': loadHRSalary, 'hr-adv': loadHRAdv,
+      }[id] || (() => { }))();
+    }
+
+    // ── Auth ───────────────────────────────────────────────────────
+    async function boot() {
+      const r = await api('/me');
+      if (r.logged_in) { me = r; showApp(); }
+      else showLogin();
+    }
+
+    function showLogin() {
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('appPage').classList.add('hidden');
+    }
+
+    async function showApp() {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('appPage').classList.remove('hidden');
+      // badge + name
+      const isAdmin = me.role === 'admin' || me.role === 'hr';
+      const isHR = false; // ทรีต HR เป็น Admin เพื่อใช้เมนู Admin ร่วมกัน
+      const isStaff = isAdmin || isHR;  // admin หรือ hr
+
+      // Badge
+      const badgeMap = { admin: 'Admin 🔑', hr: 'HR 📋', employee: 'พนักงาน' };
+      const clsMap = { admin: 'rb-admin', hr: 'rb-hr', employee: 'rb-emp' };
+      document.getElementById('roleBadge').textContent = badgeMap[me.role] || me.role;
+      document.getElementById('roleBadge').className = 'rbadge ' + (clsMap[me.role] || 'rb-emp');
+      document.getElementById('topName').textContent = me.name;
+      document.getElementById('topDate').textContent =
+        new Date().toLocaleDateString('th-TH', { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' });
+
+      // Sidebar — แสดงเฉพาะ nav ที่ตรงกับ role
+      document.getElementById('empNav').classList.toggle('hidden', isStaff);
+      document.getElementById('adminNav').classList.toggle('hidden', !isAdmin);
+      document.getElementById('hrNav').classList.toggle('hidden', !isHR);
+
+      // โหลด employees list
+      allEmps = await api('/employees') || [];
+
+      // populate HR time employee selector
+      const sel = document.getElementById('hr-time-emp');
+      sel.innerHTML = '<option value="">— เลือกพนักงาน —</option>' +
+        allEmps.map(e => `<option value="${e.id}">${e.full_name}</option>`).join('');
+
+      // ไปหน้าแรก
+      const firstPage = isStaff ? 'hr-dash' : 'dashboard';
+      const navId = isAdmin ? '#adminNav' : isHR ? '#hrNav' : '#empNav';
+      const firstNav = document.querySelector(navId + ' .nav-item');
+      goto(firstPage, firstNav);
+    }
+
+    async function doLogin() {
+      const u = document.getElementById('lu').value.trim();
+      const p = document.getElementById('lp').value;
+      const err = document.getElementById('loginErr');
+      err.classList.add('hidden');
+      const r = await api('/login', 'POST', { username: u, password: p });
+      if (r.status === 'success') {
+        me = r.user;
+        await showApp();
+      } else {
+        err.textContent = r.message || 'เข้าสู่ระบบไม่สำเร็จ';
+        err.classList.remove('hidden');
+      }
+    }
+    document.getElementById('lp').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+    async function doLogout() {
+      await api('/logout', 'POST');
+      me = null;
+      showLogin();
+    }
+
+    // ── EMP: Dashboard ─────────────────────────────────────────────
+    async function loadDash() {
+      const now = new Date();
+      document.getElementById('dash-period').textContent = TH[now.getMonth() + 1] + ' ' + (now.getFullYear() + 543);
+      const emp = allEmps.find(e => e.id == me.id);
+      if (emp) {
+        document.getElementById('ds-sal').textContent = fmt(emp.salary);
+        document.getElementById('ds-sick').textContent = emp.leave_sick;
+        setBar('sick', emp.leave_sick, 30); setBar('personal', emp.leave_personal, 3); setBar('vac', emp.leave_vacation, 6);
+        document.getElementById('num-sick').textContent = `${emp.leave_sick}/30 วัน`;
+        document.getElementById('num-personal').textContent = `${emp.leave_personal}/3 วัน`;
+        document.getElementById('num-vac').textContent = `${emp.leave_vacation} วัน`;
+      }
+      const sum = await api(`/attendance/summary/${me.id}?month=${now.getMonth() + 1}&year=${now.getFullYear()}`);
+      if (sum) {
+        document.getElementById('ds-work').textContent = sum['มา'] || 0;
+        document.getElementById('ds-off').textContent = (sum['หยุด'] || 0) + (sum['ลา'] || 0) + (sum['ลาป่วย'] || 0);
+      }
+      const leaves = await api('/leaves');
+      const tb = document.getElementById('recent-leaves');
+      tb.innerHTML = (leaves && leaves.length)
+        ? leaves.slice(0, 5).map(l =>
+          `<tr><td>${fmtD(l.created_at)}</td><td>${l.leave_type}</td><td>${fmtD(l.start_date)}</td><td>${l.days} วัน</td><td>${lbdg(l.status)}</td></tr>`
+        ).join('')
+        : '<tr><td colspan="5" class="empty">ไม่มีประวัติ</td></tr>';
+    }
+    function setBar(id, v, max) {
+      document.getElementById('bar-' + id).style.width = Math.min(100, Math.round(v / max * 100)) + '%';
+    }
+
+    // ── EMP: Attendance ────────────────────────────────────────────
+    async function loadAtt() {
+      document.getElementById('att-ml').textContent = TH[_attM] + ' ' + (_attY + 543);
+      const rows = await api(`/attendance/${me.id}?month=${_attM}&year=${_attY}`) || [];
+      renderCal('att-cal', rows, _attM, _attY);
+      const detail = rows.filter(r => r.check_in || r.check_out).sort((a, b) => b.day - a.day).slice(0, 15);
+      document.getElementById('att-detail').innerHTML = detail.length
+        ? detail.map(r => {
+          const h = r.hours_worked != null
+            ? `<span class="${r.hours_worked < 0 ? 'tr' : 'tc'}">${fmt(r.hours_worked)}</span>` : '—';
+          return `<tr><td>${r.day} ${TH[_attM]}</td><td>${sbdg(r.status)}</td><td>${r.check_in || '—'}</td><td>${r.check_out || '—'}</td><td>${h}</td></tr>`;
+        }).join('')
+        : '<tr><td colspan="5" class="empty">ไม่มีข้อมูลเวลา</td></tr>';
+    }
+    function renderCal(id, rows, m, y) {
+      const map = {}; rows.forEach(r => map[r.day] = r.status);
+      const first = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
+      const today = new Date();
+      let h = '<div class="cal-hdr">อา</div><div class="cal-hdr">จ</div><div class="cal-hdr">อ</div><div class="cal-hdr">พ</div><div class="cal-hdr">พฤ</div><div class="cal-hdr">ศ</div><div class="cal-hdr">ส</div>';
+      for (let i = 0; i < first; i++) h += '<div class="cal-day empty"></div>';
+      for (let d = 1; d <= days; d++) {
+        const s = map[d] || '';
+        const cls = s === 'มา' ? 'work' : s.includes('ลา') ? 'leave' : s === 'ขาดงาน' ? 'absent' : s ? 'off' : '';
+        const isToday = d === today.getDate() && m === today.getMonth() + 1 && y === today.getFullYear();
+        h += `<div class="cal-day ${cls}${isToday ? ' today' : ''}" title="${s || '—'}">${d}</div>`;
+      }
+      document.getElementById(id).innerHTML = h;
+    }
+    function attM(dir) { _attM += dir; if (_attM < 1) { _attM = 12; _attY--; } if (_attM > 12) { _attM = 1; _attY++; } loadAtt(); }
+
+    // ── EMP: Leave Balance ─────────────────────────────────────────
+    async function loadLeaveBal() {
+      const emp = allEmps.find(e => e.id == me.id);
+      if (emp) {
+        document.getElementById('leave-stat-grid').innerHTML = `
+      <div class="sc"><div class="sc-label">ลาป่วยคงเหลือ</div><div class="sc-val">${emp.leave_sick}</div><div class="sc-sub">จาก 30 วัน</div></div>
+      <div class="sc"><div class="sc-label">ลากิจคงเหลือ</div><div class="sc-val">${emp.leave_personal}</div><div class="sc-sub">จาก 3 วัน</div></div>
+      <div class="sc"><div class="sc-label">ลาพักร้อน</div><div class="sc-val">${emp.leave_vacation}</div><div class="sc-sub">วัน</div></div>`;
+      }
+      const leaves = await api('/leaves');
+      document.getElementById('leave-hist').innerHTML = (leaves && leaves.length)
+        ? leaves.map(l => `<tr><td>${fmtD(l.created_at)}</td><td>${l.leave_type}</td><td>${fmtD(l.start_date)}</td><td>${fmtD(l.end_date)}</td><td>${l.days}</td><td>${l.reason || '—'}</td><td>${lbdg(l.status)}</td></tr>`).join('')
+        : '<tr><td colspan="7" class="empty">ไม่มีประวัติ</td></tr>';
+    }
+
+    // ── EMP: Salary ────────────────────────────────────────────────
+    async function loadSalary() {
+      const emp = allEmps.find(e => e.id == me.id);
+      const sal = await api(`/salary/${me.id}?month=3&year=2026`);
+      if (!emp) return;
+      document.getElementById('slip-name').textContent = emp.full_name;
+      document.getElementById('slip-pos').textContent = emp.position || '—';
+      document.getElementById('slip-period').textContent = 'รอบ มีนาคม 2569';
+      if (!sal || sal.error) {
+        document.getElementById('slip-income').innerHTML = '<div class="empty">ไม่พบข้อมูลเงินเดือน</div>';
+        document.getElementById('slip-deduct').innerHTML = '';
+        document.getElementById('slip-net').textContent = '—';
+        return;
+      }
+      const inc = [['เงินเดือน', sal.base_salary], ...(sal.ot_amount ? [['OT', sal.ot_amount]] : []), ...(sal.bonus ? [['โบนัส', sal.bonus]] : [])];
+      const ded = [...(sal.social_security ? [['ประกันสังคม', -sal.social_security]] : []), ...(sal.advance ? [['เบิกล่วงหน้า', -sal.advance]] : []), ...(sal.other_deductions ? [['หักอื่นๆ', -sal.other_deductions]] : [])];
+      document.getElementById('slip-income').innerHTML = inc.map(([k, v]) => `<div class="slip-row"><span>${k}</span><span class="${v < 0 ? 'tr' : 'tc'}">${fmt(v)} ฿</span></div>`).join('');
+      document.getElementById('slip-deduct').innerHTML = ded.map(([k, v]) => `<div class="slip-row"><span>${k}</span><span class="tr">${fmt(v)} ฿</span></div>`).join('');
+      document.getElementById('slip-net').textContent = fmt(sal.net_salary) + ' ฿';
+    }
+
+    // ── EMP: Submit Leave ──────────────────────────────────────────
+    async function submitLeave() {
+      const body = {
+        employee_id: me.id, leave_type: document.getElementById('req-type').value,
+        start_date: document.getElementById('req-start').value, end_date: document.getElementById('req-end').value,
+        reason: document.getElementById('req-reason').value
+      };
+      if (!body.start_date || !body.end_date) { alert('กรุณาระบุวันที่'); return; }
+      const r = await api('/leaves', 'POST', body);
+      if (r.id) {
+        const msg = document.getElementById('req-msg');
+        msg.textContent = `ส่งคำขอ ${body.leave_type} จำนวน ${r.days} วัน เรียบร้อย รอ Admin อนุมัติ`;
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+      }
+    }
+
+    // ── EMP: Advance ───────────────────────────────────────────────
+    async function submitAdv() {
+      const body = { employee_id: me.id, amount: parseFloat(document.getElementById('adv-amount').value), reason: document.getElementById('adv-reason').value };
+      if (!body.amount) { alert('กรุณาระบุจำนวนเงิน'); return; }
+      const r = await api('/advances', 'POST', body);
+      if (r.id) {
+        const msg = document.getElementById('adv-msg');
+        msg.textContent = `ส่งคำขอเบิก ${fmt(body.amount)} บาท เรียบร้อย`;
+        msg.classList.remove('hidden');
+        loadAdvHist();
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+      }
+    }
+    async function loadAdvHist() {
+      const rows = await api('/advances');
+      document.getElementById('adv-hist').innerHTML = (rows && rows.length)
+        ? rows.map(r => `<tr><td>${fmtD(r.created_at)}</td><td>${fmt(r.amount)} ฿</td><td>${r.reason || '—'}</td><td>${lbdg(r.status)}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">ไม่มีประวัติ</td></tr>';
+    }
+
+    // ── Change Password ────────────────────────────────────────────
+    async function changePw() {
+      const old = document.getElementById('pw-old').value;
+      const nw = document.getElementById('pw-new').value;
+      const cf = document.getElementById('pw-cf').value;
+      const msg = document.getElementById('pw-msg');
+      if (nw !== cf) { msg.textContent = 'รหัสผ่านใหม่ไม่ตรงกัน'; msg.className = 'alert alert-err'; msg.classList.remove('hidden'); return; }
+      const r = await api('/change-password', 'POST', { old_password: old, new_password: nw });
+      msg.textContent = r.ok ? 'เปลี่ยนรหัสผ่านเรียบร้อย' : (r.error || 'เกิดข้อผิดพลาด');
+      msg.className = 'alert ' + (r.ok ? 'alert-ok' : 'alert-err');
+      msg.classList.remove('hidden');
+    }
+
+    // ── ADMIN: Dashboard ───────────────────────────────────────────
+    async function loadHRDash() {
+      const d = await api('/dashboard');
+      if (!d) return;
+      document.getElementById('hr-date').textContent = new Date().toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('hd-total').textContent = d.emp_count;
+      document.getElementById('hd-present').textContent = d.today_present;
+      document.getElementById('hd-leave').textContent = d.today_leave;
+      document.getElementById('hd-pleave').textContent = d.pending_leaves;
+      document.getElementById('hd-padv').textContent = d.pending_advances;
+      document.getElementById('hd-emp-list').innerHTML =
+        allEmps.slice(0, 20).map(e => `<tr><td>${e.emp_no}</td><td><strong>${e.full_name}</strong></td><td>${e.position || '—'}</td><td>${fmt(e.salary)} ฿</td><td>${e.leave_sick} วัน</td></tr>`).join('');
+    }
+
+    // ── ADMIN: Employees ───────────────────────────────────────────
+    function loadHREmp() {
+      const cnt = document.getElementById('emp-count-sub');
+      if (cnt) cnt.textContent = `พนักงานทั้งหมด ${allEmps.length} คน`;
+      // ซ่อนปุ่มเพิ่มพนักงานสำหรับ HR
+      const addBtn = document.querySelector('[onclick="openAddEmpModal()"]');
+      if (addBtn) addBtn.style.display = (me.role === 'admin' || me.role === 'hr') ? '' : 'none';
+      renderEmpTable();
+    }
+
+    function renderEmpTable() {
+      const q = (document.getElementById('emp-search')?.value || '').toLowerCase();
+      const rf = document.getElementById('emp-filter-role')?.value || '';
+      const rows = allEmps.filter(e => {
+        const matchQ = !q || [e.full_name, e.position, e.username, e.nickname].some(v => v && v.toLowerCase().includes(q));
+        const matchRF = !rf || (e.role || 'employee') === rf;
+        return matchQ && matchRF;
+      });
+      const roleTag = r => {
+        if (r === 'admin') return `<span class="bdg" style="background:#E1F5EE;color:#0F6E56;">🔑 Admin</span>`;
+        if (r === 'hr') return `<span class="bdg" style="background:#E6F1FB;color:#185FA5;">📋 HR</span>`;
+        return `<span class="bdg bdg-off">👤 Employee</span>`;
+      };
+      const tbody = document.getElementById('hr-emp-tbl');
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty">ไม่พบพนักงาน</td></tr>'; return; }
+      tbody.innerHTML = rows.map(e => `
+    <tr>
+      <td style="color:var(--t3);font-size:12px;">${e.emp_no}</td>
+      <td>
+        <strong>${e.full_name}</strong>
+        <div style="font-size:11px;color:var(--t3);">${e.position || '—'}</div>
+      </td>
+      <td>${fmt(e.salary)} ฿</td>
+      <td style="font-size:12px;color:var(--t2);">${e.start_date ? e.start_date.slice(0, 10) : '—'}</td>
+      <td><code style="font-size:12px;">${e.username || '<span style=color:var(--t3)>ไม่มี</span>'}</code></td>
+      <td>${roleTag(e.role)}</td>
+      <td style="font-size:12px;">
+        <span title="ลาป่วย" style="color:var(--gm);">🤒${e.leave_sick}</span>
+        <span title="ลากิจ"  style="color:var(--blue);margin:0 4px;">📋${e.leave_personal}</span>
+        <span title="พักร้อน" style="color:#7F77DD;">🏖${e.leave_vacation}</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm" onclick="openEditEmpModal(${e.id})" title="แก้ไขข้อมูล">✏️ แก้ไข</button>
+      </td>
+    </tr>`).join('');
+    }
+
+    function openAddEmpModal() {
+      document.getElementById('empModalTitle').textContent = 'เพิ่มพนักงานใหม่';
+      document.getElementById('em-id').value = '';
+      document.getElementById('em-nick').value = '';
+      document.getElementById('em-fname').value = '';
+      document.getElementById('em-lname').value = '';
+      document.getElementById('em-fullname').value = '';
+      document.getElementById('em-pos').value = '';
+      document.getElementById('em-status').value = 'พนักงานประจำ';
+      document.getElementById('em-start').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('em-sal').value = '';
+      document.getElementById('em-daily').value = '';
+      document.getElementById('em-soc').value = '750';
+      document.getElementById('em-lsick').value = '30';
+      document.getElementById('em-lpersonal').value = '3';
+      document.getElementById('em-lvac').value = '6';
+      document.getElementById('em-user').value = '';
+      document.getElementById('em-role').value = 'employee';
+      document.getElementById('em-pw').value = '';
+      document.getElementById('em-pw2').value = '';
+      document.getElementById('em-pw-label').innerHTML = 'รหัสผ่าน <span style="color:var(--red);">*</span>';
+      document.getElementById('em-err').classList.add('hidden');
+      document.getElementById('empModal').classList.add('open');
+    }
+
+    function openEditEmpModal(eid) {
+      const e = allEmps.find(x => x.id == eid);
+      if (!e) return;
+      document.getElementById('empModalTitle').textContent = `แก้ไขข้อมูล — ${e.full_name}`;
+      document.getElementById('em-id').value = e.id;
+      document.getElementById('em-nick').value = e.nickname || '';
+      document.getElementById('em-fname').value = e.first_name || '';
+      document.getElementById('em-lname').value = e.last_name || '';
+      document.getElementById('em-fullname').value = e.full_name || '';
+      document.getElementById('em-pos').value = e.position || '';
+      document.getElementById('em-status').value = e.status || 'พนักงานประจำ';
+      document.getElementById('em-start').value = e.start_date ? e.start_date.slice(0, 10) : '';
+      document.getElementById('em-sal').value = e.salary || 0;
+      document.getElementById('em-daily').value = e.daily_rate || 0;
+      document.getElementById('em-soc').value = e.social_security || 0;
+      document.getElementById('em-lsick').value = e.leave_sick || 30;
+      document.getElementById('em-lpersonal').value = e.leave_personal || 3;
+      document.getElementById('em-lvac').value = e.leave_vacation || 6;
+      document.getElementById('em-user').value = e.username || '';
+      document.getElementById('em-role').value = e.role || 'employee';
+      document.getElementById('em-pw').value = '';
+      document.getElementById('em-pw2').value = '';
+      document.getElementById('em-pw-label').innerHTML = 'รหัสผ่านใหม่ <span style="color:var(--t3);font-weight:400;">(เว้นว่างถ้าไม่เปลี่ยน)</span>';
+      document.getElementById('em-err').classList.add('hidden');
+
+      // กำหนดสิทธิ์ตาม role ของผู้ใช้งานปัจจุบัน (ให้สิทธิ์ HR เสมือน Admin)
+      const isAdminUser = me.role === 'admin' || me.role === 'hr';
+      const isHRUser = false;
+      const targetIsAdmin = e.role === 'admin';
+
+      // HR ห้ามแก้ไข admin และห้ามแก้ username/role/password
+      const hrBlocked = isHRUser && targetIsAdmin;
+
+      // ฟิลด์ที่ HR ห้ามแก้
+      ['em-user', 'em-role', 'em-pw', 'em-pw2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = !isAdminUser;
+        el.style.opacity = isAdminUser ? '1' : '0.45';
+        el.style.cursor = isAdminUser ? '' : 'not-allowed';
+        el.title = isAdminUser ? '' : 'ต้องการสิทธิ์ Admin';
+      });
+
+      // ถ้า HR พยายามแก้ admin — block ทุกฟิลด์
+      if (hrBlocked) {
+        document.querySelectorAll('#empModal input, #empModal select, #empModal textarea').forEach(el => {
+          el.disabled = true;
+          el.style.opacity = '0.4';
+          el.style.cursor = 'not-allowed';
+        });
+        document.getElementById('em-err').textContent = '⚠️ HR ไม่มีสิทธิ์แก้ไขข้อมูลของ Admin';
+        document.getElementById('em-err').classList.remove('hidden');
+      }
+
+      // ปุ่มเพิ่มพนักงาน — ซ่อนถ้าเป็น HR
+      const addBtn = document.querySelector('[onclick="openAddEmpModal()"]');
+      if (addBtn) addBtn.style.display = isAdminUser ? '' : 'none';
+
+      document.getElementById('empModal').classList.add('open');
+    }
+
+    // auto-fill full_name จาก nickname + fname
+    ['em-nick', 'em-fname'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', () => {
+        const nick = document.getElementById('em-nick').value.trim();
+        const fname = document.getElementById('em-fname').value.trim();
+        const fn = document.getElementById('em-fullname');
+        if (fn && (!fn.value || fn.value === fn.dataset.last)) {
+          fn.value = nick && fname ? `${nick}-${fname}` : nick || fname;
+          fn.dataset.last = fn.value;
+        }
+      });
+    });
+
+    async function saveEmp() {
+      const eid = document.getElementById('em-id').value;
+      const pw = document.getElementById('em-pw').value;
+      const pw2 = document.getElementById('em-pw2').value;
+      const err = document.getElementById('em-err');
+      err.classList.add('hidden');
+
+      // Validate password
+      if (pw && pw !== pw2) {
+        err.textContent = 'รหัสผ่านใหม่ไม่ตรงกัน'; err.classList.remove('hidden'); return;
+      }
+      if (!eid && !pw) {
+        err.textContent = 'กรุณาตั้งรหัสผ่านสำหรับพนักงานใหม่'; err.classList.remove('hidden'); return;
+      }
+
+      const body = {
+        nickname: document.getElementById('em-nick').value.trim(),
+        first_name: document.getElementById('em-fname').value.trim(),
+        last_name: document.getElementById('em-lname').value.trim(),
+        full_name: document.getElementById('em-fullname').value.trim(),
+        position: document.getElementById('em-pos').value.trim(),
+        status: document.getElementById('em-status').value,
+        start_date: document.getElementById('em-start').value,
+        salary: parseFloat(document.getElementById('em-sal').value) || 0,
+        daily_rate: parseFloat(document.getElementById('em-daily').value) || 0,
+        social_security: parseFloat(document.getElementById('em-soc').value) || 0,
+        leave_sick: parseInt(document.getElementById('em-lsick').value) || 30,
+        leave_personal: parseInt(document.getElementById('em-lpersonal').value) || 3,
+        leave_vacation: parseInt(document.getElementById('em-lvac').value) || 6,
+        username: document.getElementById('em-user').value.trim() || null,
+        role: document.getElementById('em-role').value,
+      };
+      if (pw) body.new_password = pw;
+
+      let r;
+      if (eid) {
+        r = await api(`/employees/${eid}`, 'PUT', body);
+      } else {
+        if (pw) body.password = pw;
+        r = await api('/employees', 'POST', body);
+      }
+
+      if (r.error) {
+        err.textContent = r.error; err.classList.remove('hidden'); return;
+      }
+
+      closeModal('empModal');
+      allEmps = await api('/employees') || [];
+      loadHREmp();
+      // update HR time selector
+      const sel = document.getElementById('hr-time-emp');
+      sel.innerHTML = '<option value="">— เลือกพนักงาน —</option>' +
+        allEmps.map(e => `<option value="${e.id}">${e.full_name}</option>`).join('');
+    }
+
+    // ── ADMIN: Time ────────────────────────────────────────────────
+    async function loadHRTime() {
+      document.getElementById('hr-time-ml').textContent = TH[_hrTM] + ' ' + (_hrTY + 543);
+      const eid = document.getElementById('hr-time-emp').value;
+      if (!eid) { document.getElementById('hr-time-tbl').innerHTML = '<tr><td colspan="6" class="empty">เลือกพนักงาน</td></tr>'; return; }
+      _hrTE = parseInt(eid);
+      const rows = await api(`/attendance/${eid}?month=${_hrTM}&year=${_hrTY}`) || [];
+      const map = {}; rows.forEach(r => map[r.day] = r);
+      const days = new Date(_hrTY, _hrTM, 0).getDate();
+      let html = '';
+      for (let d = 1; d <= days; d++) {
+        const r = map[d] || { day: d, status: '', check_in: null, check_out: null, hours_worked: null };
+        html += `<tr><td>${d}</td><td>${sbdg(r.status || '—')}</td><td>${r.check_in || '—'}</td><td>${r.check_out || '—'}</td>
+      <td>${r.hours_worked != null ? fmt(r.hours_worked) : '—'}</td>
+      <td><button class="btn btn-sm" onclick="openEditTime(${d},'${r.status || ''}','${r.check_in || ''}','${r.check_out || ''}')">แก้ไข</button></td></tr>`;
+      }
+      document.getElementById('hr-time-tbl').innerHTML = html || '<tr><td colspan="6" class="empty">ไม่มีข้อมูล</td></tr>';
+    }
+    function hrTimeM(dir) { _hrTM += dir; if (_hrTM < 1) { _hrTM = 12; _hrTY--; } if (_hrTM > 12) { _hrTM = 1; _hrTY++; } loadHRTime(); }
+    function openEditTime(day, status, ci, co) {
+      _etDay = day;
+      document.getElementById('et-day').textContent = `${day} ${TH[_hrTM]}`;
+      document.getElementById('et-status').value = status || 'มา';
+      document.getElementById('et-in').value = ci || '';
+      document.getElementById('et-out').value = co || '';
+      document.getElementById('editTimeModal').classList.add('open');
+    }
+    async function saveEditTime() {
+      const ci = document.getElementById('et-in').value, co = document.getElementById('et-out').value;
+      let hrs = null;
+      if (ci && co) {
+        const [ih, im] = ci.split(':').map(Number), [oh, om] = co.split(':').map(Number);
+        hrs = ((oh * 60 + om) - (ih * 60 + im)) / 60 - 1;
+      }
+      await api('/attendance/edit', 'POST', {
+        employee_id: _hrTE, month: _hrTM, year: _hrTY, day: _etDay,
+        status: document.getElementById('et-status').value,
+        check_in: ci || null, check_out: co || null, hours_worked: hrs
+      });
+      closeModal('editTimeModal');
+      loadHRTime();
+    }
+
+    // ── ADMIN: Approve Leave ───────────────────────────────────────
+    async function loadHRLeave(status = 'pending') {
+      _lvFilter = status;
+      const url = status ? `/leaves?status=${status}` : '/leaves';
+      const rows = await api(url) || [];
+      document.getElementById('hr-leave-tbl').innerHTML = rows.length
+        ? rows.map(l => `
+      <tr><td><strong>${l.full_name}</strong></td><td>${l.leave_type}</td>
+      <td>${fmtD(l.start_date)} — ${fmtD(l.end_date)}</td><td>${l.days}</td>
+      <td>${l.reason || '—'}</td><td>${lbdg(l.status)}</td>
+      <td>${l.status === 'pending'
+            ? `<button class="btn btn-approve btn-sm" onclick="actLeave(${l.id},'approve')">อนุมัติ</button>
+           <button class="btn btn-reject btn-sm"  onclick="actLeave(${l.id},'reject')">ปฏิเสธ</button>` : '—'}</td></tr>`
+        ).join('')
+        : '<tr><td colspan="7" class="empty">ไม่มีรายการ</td></tr>';
+    }
+    async function actLeave(id, action) {
+      await api(`/leaves/${id}/approve`, 'POST', { action });
+      allEmps = await api('/employees') || [];  // reload leave balances
+      loadHRLeave(_lvFilter);
+    }
+    function filterLeave(s, el) {
+      document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      loadHRLeave(s);
+    }
+
+    // ── ADMIN: Salary ──────────────────────────────────────────────
+    async function loadHRSalary() {
+      document.getElementById('sal-ml').textContent = TH[_salM] + ' ' + (_salY + 543);
+      const d = await api(`/salary/summary?month=${_salM}&year=${_salY}`);
+      if (!d) return;
+      document.getElementById('sal-base').textContent = fmt(d.total_base) + ' ฿';
+      document.getElementById('sal-net').textContent = fmt(d.total_net) + ' ฿';
+      document.getElementById('sal-tbl').innerHTML = d.records.map(r => `
+    <tr><td><strong>${r.full_name}</strong></td><td>${r.position || '—'}</td>
+    <td>${fmt(r.base_salary)}</td>
+    <td class="${(r.ot_amount || 0) < 0 ? 'tr' : 'tc'}">${fmt(r.ot_amount || 0)}</td>
+    <td>${fmt(r.social_security || 0)}</td><td>${fmt(r.advance || 0)}</td>
+    <td><strong class="tc">${fmt(r.net_salary)}</strong></td>
+    <td><button class="btn btn-sm" onclick="openEditSal(${r.employee_id},'${r.full_name}',${r.base_salary || 0},${r.ot_amount || 0},${r.bonus || 0},${r.social_security || 0},${r.advance || 0},${r.other_deductions || 0})">แก้ไข</button></td></tr>`).join('');
+    }
+    function salM(dir) { _salM += dir; if (_salM < 1) { _salM = 12; _salY--; } if (_salM > 12) { _salM = 1; _salY++; } loadHRSalary(); }
+    function openEditSal(id, name, base, ot, bonus, soc, adv, other) {
+      document.getElementById('es-name').textContent = name;
+      document.getElementById('es-eid').value = id;
+      document.getElementById('es-base').value = base;
+      document.getElementById('es-ot').value = ot;
+      document.getElementById('es-bonus').value = bonus;
+      document.getElementById('es-soc').value = soc;
+      document.getElementById('es-adv').value = adv;
+      document.getElementById('es-other').value = other;
+      document.getElementById('editSalModal').classList.add('open');
+    }
+    async function saveEditSal() {
+      const id = document.getElementById('es-eid').value;
+      await api(`/salary/${id}`, 'PUT', {
+        month: _salM, year: _salY,
+        base_salary: +document.getElementById('es-base').value,
+        ot_amount: +document.getElementById('es-ot').value,
+        bonus: +document.getElementById('es-bonus').value,
+        social_security: +document.getElementById('es-soc').value,
+        advance: +document.getElementById('es-adv').value,
+        other_deductions: +document.getElementById('es-other').value,
+      });
+      closeModal('editSalModal');
+      loadHRSalary();
+    }
+
+    // ── ADMIN: Advance ─────────────────────────────────────────────
+    async function loadHRAdv() {
+      const rows = await api('/advances') || [];
+      document.getElementById('hr-adv-tbl').innerHTML = rows.length
+        ? rows.map(r => `
+      <tr><td><strong>${r.full_name}</strong></td><td>${fmt(r.amount)} ฿</td>
+      <td>${r.reason || '—'}</td><td>${fmtD(r.created_at)}</td><td>${lbdg(r.status)}</td>
+      <td>${r.status === 'pending' && (me.role === 'admin' || me.role === 'hr')
+            ? `<button class="btn btn-approve btn-sm" onclick="actAdv(${r.id},'approve')">อนุมัติ</button>
+           <button class="btn btn-reject btn-sm"  onclick="actAdv(${r.id},'reject')">ปฏิเสธ</button>`
+            : r.status === 'pending' ? '<span style="font-size:12px;color:var(--t3);">รออนุมัติ</span>' : '—'}</td></tr>`
+        ).join('')
+        : '<tr><td colspan="6" class="empty">ไม่มีรายการ</td></tr>';
+    }
+    async function actAdv(id, action) {
+      await api(`/advances/${id}/approve`, 'POST', { action });
+      loadHRAdv();
+    }
+
+    // ── Start ──────────────────────────────────────────────────────
+    boot();
+  </script>
+</body>
+
+</html>
